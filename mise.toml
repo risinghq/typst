@@ -1,0 +1,36 @@
+[tools]
+"github:tectonic-typesetting/tectonic" = "0.17.0"
+python = "3.15.2"
+typst = "0.15.1"
+uv = "0.13.12"
+
+[env]
+UV_PYTHON = "3.15.2"
+
+[tasks.lint]
+description = "Check lint rules and formatting with ruff"
+run = ["uv run ruff check --no-fix .", "uv run ruff format --check ."]
+
+[tasks.fix]
+description = "Apply safe ruff fixes and format"
+run = ["uv run ruff check --fix .", "uv run ruff format ."]
+
+[tasks.typecheck]
+description = "Check types with basedpyright"
+run = "uv run basedpyright"
+
+[tasks.test]
+description = "Run the tests, which compile figures and drive the command line"
+run = "uv run pytest"
+
+[tasks.check]
+description = "Lint, typecheck, test and lint the gallery"
+depends = ["lint", "typecheck", "test", "figures"]
+
+[tasks.figures]
+description = "Lint every gallery figure"
+run = "uv run figlint gallery/*/figure.typ"
+
+[tasks.render]
+description = "Rebuild both images of every gallery figure"
+run = "uv run python scripts/render_gallery.py"
