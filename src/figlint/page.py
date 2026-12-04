@@ -1,9 +1,14 @@
 """Read the glyphs and painted paths of a PDF, in page points with the origin top left."""
 
+# pypdfium2 ships no types for most of its API. This module is the boundary with it.
+# pyright: reportUnknownMemberType=false, reportUnknownVariableType=false
+# pyright: reportUnknownArgumentType=false
+
 from collections.abc import Callable, Iterator
 from ctypes import addressof, byref, c_float, c_int, c_uint
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
@@ -16,6 +21,7 @@ HIDING_ALPHA = 153
 
 Point = tuple[float, float]
 Segment = tuple[Point, Point]
+Flip = Callable[[float, float], Point]
 
 
 @dataclass(frozen=True)
@@ -134,7 +140,7 @@ def _read_page(page: pdfium.PdfPage) -> Page:
     return Page(width, height, glyphs, tuple(paths), ink)
 
 
-def _read_glyphs(textpage, runs: dict[int, int], flip) -> Iterator[Glyph]:
+def _read_glyphs(textpage: pdfium.PdfTextPage, runs: dict[int, int], flip: Flip) -> Iterator[Glyph]:
     index = 0
     count = textpage.count_chars()
     while index < count:
@@ -157,7 +163,7 @@ def _read_glyphs(textpage, runs: dict[int, int], flip) -> Iterator[Glyph]:
         index += width
 
 
-def _read_path(obj, order: int, flip) -> Shape | None:
+def _read_path(obj: pdfium.PdfObject, order: int, flip: Flip) -> Shape | None:
     fill_mode, stroke = c_int(), c_int()
     raw.FPDFPath_GetDrawMode(obj.raw, byref(fill_mode), byref(stroke))
     filled = fill_mode.value != raw.FPDF_FILLMODE_NONE
@@ -221,7 +227,7 @@ def _flatten(a: Point, b: Point, c: Point, d: Point) -> Iterator[Segment]:
         previous = point
 
 
-def _fill_alpha(obj) -> int:
+def _fill_alpha(obj: pdfium.PdfObject) -> int:
     red, green, blue, alpha = c_uint(), c_uint(), c_uint(), c_uint()
     if not raw.FPDFPageObj_GetFillColor(
         obj.raw, byref(red), byref(green), byref(blue), byref(alpha)
@@ -230,5 +236,5 @@ def _fill_alpha(obj) -> int:
     return alpha.value
 
 
-def _address(pointer) -> int:
+def _address(pointer: Any) -> int:
     return addressof(pointer.contents)

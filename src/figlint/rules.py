@@ -79,7 +79,7 @@ def _by_label(hits: list[tuple[str, Glyph]], number: int) -> list[Finding]:
     for rule, glyph in hits:
         labels.setdefault((rule, glyph.order), {})[glyph] = None
 
-    findings = []
+    findings: list[Finding] = []
     for (rule, _), glyphs in labels.items():
         ordered = sorted(glyphs, key=lambda g: g.box.left)
         box = ordered[0].box

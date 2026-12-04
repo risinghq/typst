@@ -1,3 +1,6 @@
+# pypdfium2 ships no types for most of its API.
+# pyright: reportUnknownMemberType=false, reportUnknownVariableType=false
+
 import subprocess
 import tempfile
 from pathlib import Path
