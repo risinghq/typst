@@ -1,0 +1,57 @@
+# Gallery
+
+Each directory in [`gallery/`](../gallery) holds a LaTeX source, a Typst source
+and the image of each.
+
+```sh
+mise run figures   # lint every Typst figure
+mise run render    # rebuild the images from both sources
+```
+
+## Inclined plane
+
+TikZ, redone with [CeTZ](https://github.com/cetz-package/cetz).
+[LaTeX](../gallery/inclined-plane/latex.tex),
+[Typst](../gallery/inclined-plane/figure.typ).
+
+| LaTeX | Typst |
+| --- | --- |
+| ![inclined plane in TikZ](../gallery/inclined-plane/latex.png) | ![inclined plane in CeTZ](../gallery/inclined-plane/figure.png) |
+
+- The TikZ `angles` and `quotes` libraries become `cetz.angle.angle`.
+- `node[above]` becomes `content(..., anchor: "south")`: the anchor names the
+  side of the label that touches the point.
+
+## RLC circuit
+
+circuitikz, redone with [zap](https://codeberg.org/grangelouis/zap).
+[LaTeX](../gallery/rlc-circuit/latex.tex),
+[Typst](../gallery/rlc-circuit/figure.typ).
+
+| LaTeX | Typst |
+| --- | --- |
+| ![RLC circuit in circuitikz](../gallery/rlc-circuit/latex.png) | ![RLC circuit in zap](../gallery/rlc-circuit/figure.png) |
+
+- circuitikz's `american` option becomes `variant: "ieee"`.
+- A component is a call with two end points instead of a `to[...]` segment.
+
+## Quantum identities
+
+The LaTeX `physics` package, redone with
+[physica](https://github.com/Leedehai/typst-physics).
+[LaTeX](../gallery/quantum-identities/latex.tex),
+[Typst](../gallery/quantum-identities/figure.typ).
+
+| LaTeX | Typst |
+| --- | --- |
+| ![quantum identities in LaTeX](../gallery/quantum-identities/latex.png) | ![quantum identities in Typst](../gallery/quantum-identities/figure.png) |
+
+| LaTeX | Typst |
+| --- | --- |
+| `\comm{\hat x}{\hat p}` | `[hat(x), hat(p)]` |
+| `\Tr` | `op("Tr")` |
+| `\phi` | `phi.alt` |
+| `\hbar` | `planck` |
+| `\pdv{\psi}{t}` | `pdv(psi, t)` |
+| `\dyad{\psi}` | `ketbra(psi)` |
+| `\eval{...}_{x=0}` | `evaluated(...)_(x = 0)` |

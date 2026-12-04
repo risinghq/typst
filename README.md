@@ -1,2 +1,38 @@
 # typst-figures
-Typst versions of LaTeX physics and TikZ figures, with a linter for overlapping and clipped labels
+
+LaTeX physics and TikZ figures redone in Typst, and `figlint`, a linter that
+finds labels a figure draws over, stacks or clips.
+
+## Install
+
+`figlint` needs [uv](https://docs.astral.sh/uv/) and, for `.typ` input,
+[Typst](https://github.com/typst/typst) on `PATH`.
+
+```sh
+uv tool install git+https://github.com/risinghq/typst-figures
+```
+
+## Example
+
+```sh
+printf '#line(length: 4cm)\n#place(dy: -0.5em)[mass]\n' > figure.typ
+figlint figure.typ
+```
+
+```
+figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
+```
+
+## Features
+
+- Reports text crossed by a line or curve, glyphs from separate labels printed
+  over each other, and text past the page edge.
+- Reads Typst sources and PDF files, including LaTeX output.
+- Prints JSON with page coordinates for scripts and coding agents.
+- A [gallery](docs/gallery.md) shows LaTeX originals next to Typst versions.
+
+## Links
+
+- [Manual](docs/readme.md)
+- [Contributing](.github/contributing.md)
+- [MIT license](LICENSE)
