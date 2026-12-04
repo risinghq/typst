@@ -1,0 +1,21 @@
+\documentclass[tikz, border=4mm]{standalone}
+\usetikzlibrary{angles, quotes}
+\begin{document}
+\begin{tikzpicture}[>=stealth, thick]
+  \def\th{30}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (6,0);
+  \coordinate (B) at (6,{6*tan(\th)});
+  \draw (O) -- (A) -- (B) -- cycle;
+  \pic[draw, "$\theta$", angle radius=12mm, angle eccentricity=1.35] {angle=A--O--B};
+  \begin{scope}[rotate=\th]
+    \draw[fill=black!8] (3,0) rectangle (4.6,1);
+    \coordinate (C) at (3.8,0.5);
+    \fill (C) circle (1.5pt);
+    \draw[->] (C) -- ++(0,1.9) node[above] {$\vec N$};
+    \draw[->] (C) -- ++(1.7,0) node[right] {$\vec f$};
+    \draw[->] (C) -- ++({-1.6*sin(\th)},{-1.6*cos(\th)}) node[below] {$m\vec g$};
+    \node at (3.3,0.75) {$m$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
