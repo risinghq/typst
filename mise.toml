@@ -1,6 +1,9 @@
 [tools]
+"github:WebAssembly/binaryen" = "version_125"
+"github:WebAssembly/wabt" = "1.0.42"
 "github:tectonic-typesetting/tectonic" = "0.17.0"
 python = "3.15.2"
+rust = { version = "1.100.0", targets = "wasm32-unknown-unknown" }
 typst = "0.15.1"
 uv = "0.13.12"
 
@@ -24,12 +27,17 @@ description = "Run the tests, which compile figures and drive the command line"
 run = "uv run pytest"
 
 [tasks.check]
-description = "Lint, typecheck, test and lint the gallery"
-depends = ["lint", "typecheck", "test", "figures"]
+description = "Lint, typecheck, test, lint the gallery and build pgfbox"
+depends = ["lint", "typecheck", "test", "figures", "pgfbox"]
 
 [tasks.figures]
 description = "Lint every gallery figure"
 run = "uv run figlint gallery/*/figure.typ"
+
+[tasks.pgfbox]
+description = "Build the pgfbox WebAssembly, package it and run its tests"
+dir = "packages/pgfbox"
+run = "make package check"
 
 [tasks.render]
 description = "Rebuild both images of every gallery figure"

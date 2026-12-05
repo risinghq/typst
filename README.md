@@ -1,8 +1,9 @@
 # typst
 
 Typst tooling for people who come from LaTeX: physics and TikZ figures redone in
-Typst, and `figlint`, a linter that finds labels a figure draws over, stacks,
-hides or clips.
+Typst, [`pgfbox`](packages/pgfbox), a package that imports TikZ and PGF figures,
+and `figlint`, a linter that finds labels a figure draws over, stacks, hides or
+clips.
 
 ## Install
 
@@ -30,6 +31,8 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
   from separate labels printed over each other, and text past the page edge.
 - Reads Typst sources and PDF files, including LaTeX output.
 - Prints JSON with page coordinates for scripts and coding agents.
+- [`pgfbox`](packages/pgfbox) draws existing TikZ, PGF and SVG figures in Typst
+  with native labels. Its README has its own install command.
 - A [gallery](docs/gallery.md) shows LaTeX originals next to Typst versions.
 
 ## Links

@@ -11,7 +11,8 @@ mise run check
 
 | Task | Effect |
 | --- | --- |
-| `mise run check` | Lint, typecheck, test and lint the gallery. |
+| `mise run check` | Lint, typecheck, test, lint the gallery and build pgfbox. |
+| `mise run pgfbox` | Build, package and test [`pgfbox`](../packages/pgfbox). |
 | `mise run fix` | Apply safe lint fixes and format. |
 | `mise run render` | Rebuild the gallery images after a change to a figure. |
 
@@ -24,6 +25,10 @@ rendered images, and a section in [`docs/gallery.md`](../docs/gallery.md).
 
 Open a pull request against `master`.
 
+A fix to pgfbox rendering, parsing or round trips comes with a test through its
+public Typst interface in [`tests/`](../packages/pgfbox/tests).
+
 A pushed tag `figlint-VERSION`, with the version in
 [`pyproject.toml`](../tools/figlint/pyproject.toml), publishes the wheel as a
-GitHub release.
+GitHub release. A pushed tag `pgfbox-VERSION`, with the version in
+[`typst.toml`](../packages/pgfbox/typst.toml), publishes the package archive.
