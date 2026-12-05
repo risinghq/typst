@@ -221,10 +221,44 @@ original.
 <tr>
 <td align="center" valign="bottom"><a href="cosenza/05-34-gyrocompass-frames/figure.typ"><img src="cosenza/05-34-gyrocompass-frames/figure.png" width="260" alt="5.34 Frames of the gyrocompass: on the Earth and seen along x2"><br>5.34 Frames of the gyrocompass: on the Earth and seen along x2</a></td>
 <td align="center" valign="bottom"><a href="cosenza/05-36-coriolis-deflection/figure.typ"><img src="cosenza/05-36-coriolis-deflection/figure.png" width="260" alt="5.36 Deflection of a projectile on the Earth by the Coriolis effect"><br>5.36 Deflection of a projectile on the Earth by the Coriolis effect</a></td>
-<td align="center" valign="bottom"><a href="cosenza/a-01-galilean-frames/figure.typ"><img src="cosenza/a-01-galilean-frames/figure.png" width="260" alt="A.1 Galilean transformation between inertial frames"><br>A.1 Galilean transformation between inertial frames</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-01-phase-trajectory/figure.typ"><img src="cosenza/06-01-phase-trajectory/figure.png" width="260" alt="6.1 Trajectory in phase space"><br>6.1 Trajectory in phase space</a></td>
 </tr>
 <tr>
+<td align="center" valign="bottom"><a href="cosenza/06-03-oscillator-phase-ellipse/figure.typ"><img src="cosenza/06-03-oscillator-phase-ellipse/figure.png" width="260" alt="6.3 The curve H(q, p) = constant of a harmonic oscillator in its phase space"><br>6.3 The curve H(q, p) = constant of a harmonic oscillator in its phase space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-04-lotka-volterra/figure.typ"><img src="cosenza/06-04-lotka-volterra/figure.png" width="260" alt="6.4 Phase space of the Lotka-Volterra model for prey c and predators z"><br>6.4 Phase space of the Lotka-Volterra model for prey c and predators z</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-05-lorenz-attractor/figure.typ"><img src="cosenza/06-05-lorenz-attractor/figure.png" width="260" alt="6.5 Lorenz attractor"><br>6.5 Lorenz attractor</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-06-uniqueness-theorem/figure.typ"><img src="cosenza/06-06-uniqueness-theorem/figure.png" width="260" alt="6.6 Uniqueness theorem in a three-dimensional phase space"><br>6.6 Uniqueness theorem in a three-dimensional phase space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-07-forbidden-trajectories/figure.typ"><img src="cosenza/06-07-forbidden-trajectories/figure.png" width="260" alt="6.7 Trajectories that the uniqueness theorem forbids in phase space"><br>6.7 Trajectories that the uniqueness theorem forbids in phase space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-08-poincare-bendixson/figure.typ"><img src="cosenza/06-08-poincare-bendixson/figure.png" width="260" alt="6.8 Poincaré-Bendixson theorem: a fixed point, a closed orbit and a limit cycle"><br>6.8 Poincaré-Bendixson theorem: a fixed point, a closed orbit and a limit cycle</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-09-ensemble-evolution/figure.typ"><img src="cosenza/06-09-ensemble-evolution/figure.png" width="260" alt="6.9 Evolution of an ensemble in phase space"><br>6.9 Evolution of an ensemble in phase space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-10-flux-through-surface/figure.typ"><img src="cosenza/06-10-flux-through-surface/figure.png" width="260" alt="6.10 Flow of trajectories through a surface S that encloses a volume Γ"><br>6.10 Flow of trajectories through a surface S that encloses a volume Γ</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-12-dissipative-and-conservative/figure.typ"><img src="cosenza/06-12-dissipative-and-conservative/figure.png" width="260" alt="6.12 An ensemble in the phase space of a dissipative and a conservative system"><br>6.12 An ensemble in the phase space of a dissipative and a conservative system</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-15-infinitesimal-evolution/figure.typ"><img src="cosenza/06-15-infinitesimal-evolution/figure.png" width="260" alt="6.15 Infinitesimal evolution in phase space"><br>6.15 Infinitesimal evolution in phase space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-16-action-trajectory/figure.typ"><img src="cosenza/06-16-action-trajectory/figure.png" width="260" alt="6.16 A trajectory q_i(t) through the points q_i(t_1) and q_i(t_2)"><br>6.16 A trajectory q_i(t) through the points q_i(t_1) and q_i(t_2)</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-19-libration-and-rotation/figure.typ"><img src="cosenza/06-19-libration-and-rotation/figure.png" width="260" alt="6.19 Libration, rotation, and both in the phase space of a simple pendulum"><br>6.19 Libration, rotation, and both in the phase space of a simple pendulum</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-20-action-angle-torus/figure.typ"><img src="cosenza/06-20-action-angle-torus/figure.png" width="260" alt="6.20 Action-angle variables and a trajectory on a torus, for two degrees of freedom"><br>6.20 Action-angle variables and a trajectory on a torus, for two degrees of freedom</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-21-oscillator-action-angle/figure.typ"><img src="cosenza/06-21-oscillator-action-angle/figure.png" width="260" alt="6.21 Orbits of a harmonic oscillator in (q, p) and in action-angle variables"><br>6.21 Orbits of a harmonic oscillator in (q, p) and in action-angle variables</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-22-particle-between-walls/figure.typ"><img src="cosenza/06-22-particle-between-walls/figure.png" width="260" alt="6.22 A particle bouncing between two parallel walls, in space and in (q, p)"><br>6.22 A particle bouncing between two parallel walls, in space and in (q, p)</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-23-particle-on-cylinder/figure.typ"><img src="cosenza/06-23-particle-on-cylinder/figure.png" width="260" alt="6.23 A particle moving on a vertical cylinder and bouncing off the floor"><br>6.23 A particle moving on a vertical cylinder and bouncing off the floor</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-24-cylinder-action-orbits/figure.typ"><img src="cosenza/06-24-cylinder-action-orbits/figure.png" width="260" alt="6.24 The orbits of the particle on a cylinder in the planes (z, p_z) and (θ, p_θ)"><br>6.24 The orbits of the particle on a cylinder in the planes (z, p_z) and (θ, p_θ)</a></td>
+<td align="center" valign="bottom"><a href="cosenza/06-25-toda-sections/figure.typ"><img src="cosenza/06-25-toda-sections/figure.png" width="260" alt="6.25 Sections x = 0 of the Toda lattice trajectories in the plane (y, p_y)"><br>6.25 Sections x = 0 of the Toda lattice trajectories in the plane (y, p_y)</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/06-26-swinging-atwood/figure.typ"><img src="cosenza/06-26-swinging-atwood/figure.png" width="260" alt="6.26 An Atwood machine with two degrees of freedom, r and θ"><br>6.26 An Atwood machine with two degrees of freedom, r and θ</a></td>
+<td align="center" valign="bottom"><a href="cosenza/a-01-galilean-frames/figure.typ"><img src="cosenza/a-01-galilean-frames/figure.png" width="260" alt="A.1 Galilean transformation between inertial frames"><br>A.1 Galilean transformation between inertial frames</a></td>
 <td align="center" valign="bottom"><a href="cosenza/a-02-light-pulse/figure.typ"><img src="cosenza/a-02-light-pulse/figure.png" width="260" alt="A.2 Light pulse emitted when the origins coincide"><br>A.2 Light pulse emitted when the origins coincide</a></td>
+</tr>
+<tr>
 <td align="center" valign="bottom"><a href="cosenza/a-03-length-contraction/figure.typ"><img src="cosenza/a-03-length-contraction/figure.png" width="260" alt="A.3 Length contraction"><br>A.3 Length contraction</a></td>
 <td align="center" valign="bottom"><a href="cosenza/a-04-proper-time/figure.typ"><img src="cosenza/a-04-proper-time/figure.png" width="260" alt="A.4 Proper time between two events at one place"><br>A.4 Proper time between two events at one place</a></td>
 </tr>
