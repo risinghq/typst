@@ -1,4 +1,4 @@
-#import "@local/pgfbox:0.1.1": pgfbox
+#import "@local/pgfbox:0.1.2": pgfbox
 
 #set page(width: auto, height: auto, margin: 12pt)
 

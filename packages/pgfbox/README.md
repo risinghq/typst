@@ -19,18 +19,18 @@ and places TeX-typeset labels with real Computer Modern metrics. Requires Typst
 The package installs into Typst's `@local` namespace. On Linux:
 
 ```sh
-dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/pgfbox/0.1.1"
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/pgfbox/0.1.2"
 mkdir -p "$dir"
-curl -sSfL https://github.com/risinghq/typst/releases/download/pgfbox-0.1.1/package.tar.gz |
+curl -sSfL https://github.com/risinghq/typst/releases/download/pgfbox-0.1.2/package.tar.gz |
   tar -xz -C "$dir" --strip-components=1
 ```
 
-On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox/0.1.1"`.
+On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox/0.1.2"`.
 
 ## Usage
 
 ```typst
-#import "@local/pgfbox:0.1.1": pgfbox
+#import "@local/pgfbox:0.1.2": pgfbox
 
 #pgfbox(`\begin{tikzpicture}\draw[->] (0,0) -- (2,0);\end{tikzpicture}`)
 ```
@@ -38,7 +38,7 @@ On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox
 Load LaTeX packages with `preamble`:
 
 ```typst
-#import "@local/pgfbox:0.1.1": pgfbox
+#import "@local/pgfbox:0.1.2": pgfbox
 
 #pgfbox(
   preamble: ```latex
@@ -66,6 +66,9 @@ Load LaTeX packages with `preamble`:
 
 Only the bundled TeX files are available. siunitx is not among them.
 
+Ink outside a TeX-typeset picture box, such as an arrow tip, stays visible up to
+72pt past the box. It takes no layout space.
+
 You can also pass the path to a figure in your project. For figures with
 linked files, bind `resolve` in your document so pgfbox can find each file
 relative to the figure. Give linked images their file extensions (for example,
@@ -74,7 +77,7 @@ relative to the figure. Give linked images their file extensions (for example,
 The [complete example](examples/hydrogen.typ) uses these same files.
 
 ```typst
-#import "@local/pgfbox:0.1.1": pgfbox
+#import "@local/pgfbox:0.1.2": pgfbox
 #let pgfbox = pgfbox.with(resolve: p => path(p))
 
 #figure(
@@ -87,7 +90,7 @@ Because lifted labels are ordinary Typst text, you can restyle or replace them
 with a scoped `show` rule:
 
 ```typst
-#import "@local/pgfbox:0.1.1": pgfbox
+#import "@local/pgfbox:0.1.2": pgfbox
 
 #{
   show "peak": [$E_"max"$]
