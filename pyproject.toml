@@ -21,9 +21,15 @@ target-version = "py312"
 select = ["E4", "E7", "E9", "F", "B", "I", "UP", "SIM", "RUF"]
 
 [tool.basedpyright]
-include = ["tools/figlint/src", "tools/figlint/tests", "packages/siunit/tests", "scripts"]
+include = [
+    "tools/figlint/src",
+    "tools/figlint/tests",
+    "packages/siunit/tests",
+    "gallery/lib/tests",
+    "scripts",
+]
 typeCheckingMode = "strict"
 reportMissingTypeStubs = false
 
 [tool.pytest]
-testpaths = ["tools/figlint/tests", "packages/siunit/tests"]
+testpaths = ["tools/figlint/tests", "packages/siunit/tests", "gallery/lib/tests"]

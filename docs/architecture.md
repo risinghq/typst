@@ -44,5 +44,12 @@ on its own, so `rules.py` can compare the pixels two runs of text paint.
 
 [`test_cli.py`](../tools/figlint/tests/test_cli.py) compiles small Typst figures
 and runs the command on them.
+
+## gallery
+
+Each figure is a `gallery/<group>/<name>/figure.typ` beside its rendered image.
+Figures that plot a trajectory integrate it with
+[`ode.typ`](../gallery/lib/ode.typ). The double pendulum's equations are in
+[`double-pendulum.typ`](../gallery/lib/double-pendulum.typ).
 [`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
 and generates [`gallery/README.md`](../gallery/README.md).

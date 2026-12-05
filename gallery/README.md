@@ -69,6 +69,18 @@ original.
 <td align="center" valign="bottom"><a href="cosenza/01-43-flyball-governor/figure.typ"><img src="cosenza/01-43-flyball-governor/figure.png" width="260" alt="1.43 A flyball governor"><br>1.43 A flyball governor</a></td>
 </tr>
 <tr>
+<td align="center" valign="bottom"><a href="cosenza/02-02-translation/figure.typ"><img src="cosenza/02-02-translation/figure.png" width="260" alt="2.2 Infinitesimal translation in space"><br>2.2 Infinitesimal translation in space</a></td>
+<td align="center" valign="bottom"><a href="cosenza/02-03-rotation/figure.typ"><img src="cosenza/02-03-rotation/figure.png" width="260" alt="2.3 Infinitesimal rotation of a position vector"><br>2.3 Infinitesimal rotation of a position vector</a></td>
+<td align="center" valign="bottom"><a href="cosenza/02-04-chaotic-double-pendulum/figure.typ"><img src="cosenza/02-04-chaotic-double-pendulum/figure.png" width="260" alt="2.4 Coordinates and chaotic motion of the double pendulum"><br>2.4 Coordinates and chaotic motion of the double pendulum</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/02-05-double-pendulum-divergence/figure.typ"><img src="cosenza/02-05-double-pendulum-divergence/figure.png" width="260" alt="2.5 Chaos in the double pendulum: two nearby starts"><br>2.5 Chaos in the double pendulum: two nearby starts</a></td>
+<td align="center" valign="bottom"><a href="cosenza/02-06-spring-pendulum-chaos/figure.typ"><img src="cosenza/02-06-spring-pendulum-chaos/figure.png" width="260" alt="2.6 Regular and chaotic motion of the spring pendulum"><br>2.6 Regular and chaotic motion of the spring pendulum</a></td>
+<td align="center" valign="bottom"><a href="cosenza/02-07-potential-regions/figure.typ"><img src="cosenza/02-07-potential-regions/figure.png" width="260" alt="2.7 A potential and the intervals that energy E allows"><br>2.7 A potential and the intervals that energy E allows</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/02-08-oscillator-potential/figure.typ"><img src="cosenza/02-08-oscillator-potential/figure.png" width="260" alt="2.8 Potential energy of a harmonic oscillator with total energy E"><br>2.8 Potential energy of a harmonic oscillator with total energy E</a></td>
+<td align="center" valign="bottom"><a href="cosenza/02-09-pendulum-amplitude/figure.typ"><img src="cosenza/02-09-pendulum-amplitude/figure.png" width="260" alt="2.9 Simple pendulum with amplitude theta zero"><br>2.9 Simple pendulum with amplitude theta zero</a></td>
 <td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
 </tr>
 </table>
