@@ -49,6 +49,26 @@ original.
 <td align="center" valign="bottom"><a href="cosenza/01-29-several-functions/figure.typ"><img src="cosenza/01-29-several-functions/figure.png" width="260" alt="1.29 Two functions of x as one path in space"><br>1.29 Two functions of x as one path in space</a></td>
 </tr>
 <tr>
+<td align="center" valign="bottom"><a href="cosenza/01-32-simple-pendulum/figure.typ"><img src="cosenza/01-32-simple-pendulum/figure.png" width="260" alt="1.32 The generalized coordinate of a simple pendulum"><br>1.32 The generalized coordinate of a simple pendulum</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-33-spherical-coordinates/figure.typ"><img src="cosenza/01-33-spherical-coordinates/figure.png" width="260" alt="1.33 Spherical coordinates of a particle"><br>1.33 Spherical coordinates of a particle</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-34-projectile/figure.typ"><img src="cosenza/01-34-projectile/figure.png" width="260" alt="1.34 A particle in the uniform gravitational field"><br>1.34 A particle in the uniform gravitational field</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-35-harmonic-oscillator/figure.typ"><img src="cosenza/01-35-harmonic-oscillator/figure.png" width="260" alt="1.35 A simple harmonic oscillator"><br>1.35 A simple harmonic oscillator</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-36-particle-on-cone/figure.typ"><img src="cosenza/01-36-particle-on-cone/figure.png" width="260" alt="1.36 A particle on an inverted cone"><br>1.36 A particle on an inverted cone</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-37-double-pendulum/figure.typ"><img src="cosenza/01-37-double-pendulum/figure.png" width="260" alt="1.37 A double pendulum"><br>1.37 A double pendulum</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-38-sliding-support/figure.typ"><img src="cosenza/01-38-sliding-support/figure.png" width="260" alt="1.38 A pendulum on a sliding support"><br>1.38 A pendulum on a sliding support</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-39-rolling-hoop/figure.typ"><img src="cosenza/01-39-rolling-hoop/figure.png" width="260" alt="1.39 A hoop rolling down an incline"><br>1.39 A hoop rolling down an incline</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-40-rotating-support/figure.typ"><img src="cosenza/01-40-rotating-support/figure.png" width="260" alt="1.40 A pendulum whose support moves around a circle"><br>1.40 A pendulum whose support moves around a circle</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-41-spring-pendulum/figure.typ"><img src="cosenza/01-41-spring-pendulum/figure.png" width="260" alt="1.41 A pendulum on a spring"><br>1.41 A pendulum on a spring</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-42-spinning-pendulum/figure.typ"><img src="cosenza/01-42-spinning-pendulum/figure.png" width="260" alt="1.42 A pendulum on a rotating support"><br>1.42 A pendulum on a rotating support</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-43-flyball-governor/figure.typ"><img src="cosenza/01-43-flyball-governor/figure.png" width="260" alt="1.43 A flyball governor"><br>1.43 A flyball governor</a></td>
+</tr>
+<tr>
 <td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
 </tr>
 </table>
