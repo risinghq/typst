@@ -94,7 +94,7 @@
     (job, typwire.decode(result))
   }
 
-  let canvas(entries, viewport: none, width: auto, height: auto, fit: "cover", warnings: ()) = {
+  let canvas(entries, viewport: none, overflow: false, width: auto, height: auto, fit: "cover", warnings: ()) = {
     let (x, y, w, h) = if viewport != none { point(viewport) }
       else if entries.len() == 0 { (0pt, 0pt, 0pt, 0pt) }
       else {
@@ -102,7 +102,7 @@
         let y = calc.min(..entries.map(e => e.y))
         (x, y, calc.max(..entries.map(e => e.x + e.width)) - x, calc.max(..entries.map(e => e.y + e.height)) - y)
       }
-    let frame = box(width: w, height: h, clip: viewport != none, {
+    let frame = box(width: w, height: h, clip: viewport != none and not overflow, {
       // surface missing TeX fonts as native Typst warnings without altering figure geometry.
       for font in warnings { place(hide(text(font: font)[a])) }
       for e in entries { place(top + left, dx: e.x - x, dy: e.y - y, e.body) }
@@ -318,7 +318,8 @@
       }
       entries.push(if "clip" in layer { clip-entry(entry, layer.clip) } else { entry })
     }
-    canvas(entries, viewport: viewport, width: width, height: height, fit: fit, warnings: warnings)
+    canvas(entries, viewport: viewport, overflow: doc.at("overflow", default: false),
+      width: width, height: height, fit: fit, warnings: warnings)
   }
   import-figure
 }

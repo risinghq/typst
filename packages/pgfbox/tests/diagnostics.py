@@ -71,6 +71,29 @@ def check_tex_glyphs(directory):
     assert italic != upright, "math italic renders upright"
 
 
+def check_tex_overflow(directory):
+    """ink outside the TeX picture box stays visible and takes no layout space."""
+    entry = directory / "overflow.typ"
+    entry.write_text(r"""#import "/lib.typ": pgfbox
+#set page(width: 80pt, height: 60pt, margin: 0pt)
+#let drawing = pgfbox(preamble: "", "\\begin{pgfpicture}"
+  + "\\pgfpathrectangle{\\pgfpointorigin}{\\pgfqpoint{40bp}{20bp}}\\pgfusepath{use as bounding box}"
+  + "\\pgfpathrectangle{\\pgfqpoint{-8bp}{-8bp}}{\\pgfqpoint{56bp}{36bp}}\\pgfusepath{fill}"
+  + "\\end{pgfpicture}")
+#let mask = place(dx: 19pt, dy: 19pt, rect(width: 42pt, height: 22pt, fill: white))
+#context assert.eq(measure(drawing), (width: 40pt, height: 20pt))
+#place(dx: 20pt, dy: 20pt, drawing)
+#mask
+#pagebreak()
+#mask""")
+    run(
+        ["typst", "compile", "--root", ROOT, "--ppi", "72", entry, directory / "overflow-{p}.png"],
+        check=True,
+    )
+    drawn, blank = ((directory / f"overflow-{p}.png").read_bytes() for p in (1, 2))
+    assert drawn != blank, "ink outside the TeX picture box is clipped"
+
+
 def check_preamble(directory):
     """a macro from the preamble resolves, whether it is a string or a raw block."""
     entry = directory / "preamble.typ"
@@ -88,6 +111,7 @@ def main():
         directory = Path(work)
         check_fit(directory)
         check_tex_glyphs(directory)
+        check_tex_overflow(directory)
         check_preamble(directory)
         entry = directory / "main.typ"
         # resolve the example's public package import to the current checkout.

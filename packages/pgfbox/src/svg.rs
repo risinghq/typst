@@ -287,16 +287,55 @@ fn is_viewport_clip(n: Element, matrix: Affine, size: [f64; 2]) -> bool {
     (4..=5).contains(&count)
 }
 
+// TeX lets ink such as arrow tips leave the picture box. SVG cannot, so TeX layers
+// extend this far past the box on every side.
+const OVERFLOW: f64 = 72.;
+
+// the layer rectangle and root tag of an SVG widened beyond its picture box.
+fn overflow_frame(
+    source: &str,
+    root: Element,
+    v: &ViewBox,
+    [w, h]: [f64; 2],
+) -> ([f64; 4], String) {
+    let rect = [-OVERFLOW, -OVERFLOW, w + 2. * OVERFLOW, h + 2. * OVERFLOW];
+    let (sx, sy) = (v.w / w, v.h / h);
+    let start = root.range().start;
+    let mut tag = opening(source, root).to_owned();
+    let mut attributes: Vec<_> = root.attributes().collect();
+    // replacing from the end keeps the earlier byte ranges valid.
+    attributes.sort_by_key(|a| std::cmp::Reverse(a.range_value().start));
+    for a in attributes {
+        let value = match a.name() {
+            "width" => format!("{}pt", rect[2]),
+            "height" => format!("{}pt", rect[3]),
+            "viewBox" => format!(
+                "{} {} {} {}",
+                v.x - OVERFLOW * sx,
+                v.y - OVERFLOW * sy,
+                rect[2] * sx,
+                rect[3] * sy
+            ),
+            _ => continue,
+        };
+        let range = a.range_value();
+        tag.replace_range(range.start - start..range.end - start, &value);
+    }
+    (rect, tag)
+}
+
 // consecutive SVG elements share ancestor wrappers and the original definitions.
 struct Slices<'a> {
     source: &'a str,
     root: Element<'a>,
+    tag: &'a str,
     defs: String,
     viewport_clips: HashSet<&'a str>,
     groups: Vec<Element<'a>>,
     body: String,
     layers: Vec<Value>,
     rect: [f64; 4],
+    size: [f64; 2],
 }
 
 impl<'a> Slices<'a> {
@@ -320,7 +359,7 @@ impl<'a> Slices<'a> {
         }
         self.groups(&[]);
         let root = opening(self.source, self.root);
-        let svg = format!("{}{}{}{}", root, self.defs, self.body, closing(root));
+        let svg = format!("{}{}{}{}", self.tag, self.defs, self.body, closing(root));
         self.layers
             .push(json!({"kind": "svg", "rect": self.rect, "svg": svg}));
         self.body.clear();
@@ -334,7 +373,7 @@ impl<'a> Slices<'a> {
     ) {
         if n.has_tag_name("clipPath") {
             if let Some(id) = n.attribute("id") {
-                if is_viewport_clip(n, paint.matrix, [self.rect[2], self.rect[3]]) {
+                if is_viewport_clip(n, paint.matrix, self.size) {
                     self.viewport_clips.insert(id);
                 }
             }
@@ -405,10 +444,16 @@ pub fn read(source: &str, tex: bool) -> Result<Vec<u8>> {
         return Err("invalid intrinsic dimensions for SVG".into());
     }
     let viewport = [0., 0., w, h];
+    let (rect, tag) = match vb.as_ref() {
+        Some(v) if tex => overflow_frame(source, root, v, [w, h]),
+        _ => (viewport, opening(source, root).to_owned()),
+    };
     let whole = || {
+        let body = &source[root.range().start + opening(source, root).len()..];
         super::json(&json!({
             "viewport": viewport,
-            "layers": [{"kind": "svg", "rect": viewport, "svg": source}],
+            "overflow": rect != viewport,
+            "layers": [{"kind": "svg", "rect": rect, "svg": format!("{}{tag}{body}", &source[..root.range().start])}],
         }))
     };
     if !has_text(root) {
@@ -478,7 +523,9 @@ pub fn read(source: &str, tex: bool) -> Result<Vec<u8>> {
     let mut slices = Slices {
         source,
         root,
-        rect: viewport,
+        tag: &tag,
+        rect,
+        size: [w, h],
         defs: defs.iter().map(|d| &source[d.range()]).collect(),
         viewport_clips: HashSet::new(),
         groups: Vec::new(),
@@ -493,5 +540,7 @@ pub fn read(source: &str, tex: bool) -> Result<Vec<u8>> {
         }
     }
     slices.flush();
-    super::json(&json!({"viewport": viewport, "layers": slices.layers}))
+    super::json(
+        &json!({"viewport": viewport, "overflow": rect != viewport, "layers": slices.layers}),
+    )
 }
