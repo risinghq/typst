@@ -173,8 +173,12 @@
 
   /// import a filename, path, raw block, string or bytes as a Typst figure.
   let import-figure(format: auto, resolve: none,
-    width: auto, height: auto, fit: "cover", ..input) = context {
+    width: auto, height: auto, fit: "cover", preamble: none, ..input) = context {
     let (source, lang, is-file) = unpack-source(..input)
+    let preamble = if type(preamble) == content {
+      assert(preamble.func() == raw, message: "Pass preamble as a string or a raw code block.")
+      preamble.text
+    } else { preamble }
     let format = format
     let resource-path = resolve
     if is-file {
@@ -204,8 +208,12 @@
     let math-scope = none
     let host-labels = (:)
     let warnings = ()
+    assert(preamble == none or format == "pgf", message: "preamble applies to PGF and TikZ input only.")
     let doc = if format == "svg" {
       json(wasm.read_svg(input, bytes("svg")))
+    } else if preamble != none {
+      // only TeX can honor a preamble, so the native PGF reader is skipped.
+      (kind: "tex")
     } else {
       let read-pgf(files) = typwire.decode(wasm.read_pgf(input, typwire.encode(files)))
       let result = read-pgf(inputs)
@@ -238,7 +246,7 @@
           message: "This figure requests mhchem v4 syntax. The bundled mhchem is v3.11. Render the original with a v4 TeX installation.")
         "\\usepackage[version=3]{mhchem}\n"
       } else { "" }
-      let document = "\\usepackage{amsmath}\n" + chemistry + "\n\\begin{document}\n" + main + "\n\\end{document}\n"
+      let document = "\\usepackage{amsmath}\n" + chemistry + preamble + "\n\\begin{document}\n" + main + "\n\\end{document}\n"
       if math-scope == none and labels.any(((_, item)) => needs-math(item.runs)) {
         math-scope = load-mitex()
       }
