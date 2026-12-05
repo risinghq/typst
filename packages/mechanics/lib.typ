@@ -15,6 +15,80 @@
   }
 }
 
+/// A measured length: a bar at `from`, an arrow head at `to` and the label on
+/// the middle of the line.
+#let dimension(from, to, label) = {
+  import cetz.draw: content, line
+  line(from, to, mark: (start: "|", end: "stealth", fill: black, scale: 0.7))
+  content(
+    (from, 50%, to),
+    box(fill: white, inset: 1.5pt, label),
+  )
+}
+
+/// A coil spring from `from` to `to`, with straight leads of length `lead`.
+/// `radius` is half the coil's height.
+#let spring(from, to, coils: 8, radius: 0.2, lead: 0.15, stroke: 0.7pt) = {
+  import cetz.draw: line
+  let (dx, dy) = (to.at(0) - from.at(0), to.at(1) - from.at(1))
+  let length = calc.sqrt(dx * dx + dy * dy)
+  let point(along, across) = _add(from, (
+    (along * dx - across * dy) / length,
+    (along * dy + across * dx) / length,
+  ))
+  let span = length - 2 * lead
+  // Wider than the advance per turn, so each turn closes into a loop.
+  let reach = 0.7 * span / coils
+  let samples = 24 * coils
+  let coil = range(samples + 1).map(i => {
+    let turn = i / samples * coils * 360deg
+    point(
+      lead + i / samples * span + reach / 2 * (1 - calc.cos(turn)),
+      radius * calc.sin(turn),
+    )
+  })
+  line(from, ..coil, to, stroke: stroke)
+}
+
+/// A labelled block of mass centered on `center`.
+#let mass-block(center, size, label: none, fill: white) = {
+  import cetz.draw: content, rect
+  let (width, height) = size
+  rect(
+    _add(center, (-width / 2, -height / 2)),
+    _add(center, (width / 2, height / 2)),
+    fill: fill,
+  )
+  if label != none {
+    content(center, label)
+  }
+}
+
+/// A pulley wheel with its axle.
+#let pulley(center, radius, fill: white) = {
+  import cetz.draw: circle
+  circle(center, radius: radius, fill: fill)
+  circle(center, radius: 0.04, fill: black)
+}
+
+/// An orthographic camera. The result maps a point `(x, y, z)` to the page,
+/// with +z up. `azimuth` turns the camera from the +x axis toward +y, and
+/// `elevation` lifts it above the xy plane.
+#let projection(azimuth, elevation) = ((x, y, z)) => (
+  -calc.sin(azimuth) * x + calc.cos(azimuth) * y,
+  -calc.sin(elevation) * (calc.cos(azimuth) * x + calc.sin(azimuth) * y)
+    + calc.cos(elevation) * z,
+)
+
+/// Page points along an ellipse in space, `center + u cos t + v sin t` for `t`
+/// from `from` to `to`. Pass them to `line` as `..orbit(...)`.
+#let orbit(view, center, u, v, from: 0deg, to: 360deg, samples: 72) = {
+  range(samples + 1).map(i => {
+    let t = from + (to - from) * (i / samples)
+    view(range(3).map(k => center.at(k) + u.at(k) * calc.cos(t) + v.at(k) * calc.sin(t)))
+  })
+}
+
 /// A wide filled arrow, as textbooks draw the acceleration of a frame.
 #let block-arrow(from, to, width: 0.2, head: 0.4, fill: luma(175)) = {
   import cetz.draw: line

@@ -1,8 +1,8 @@
 # mechanics
 
 [CeTZ](https://github.com/cetz-package/cetz) shapes for classical mechanics
-figures: ground, carts, pendulums, rockets and vectors. Requires Typst 0.15 or
-later.
+figures: ground, carts, pendulums, springs, pulleys, rockets, vectors and a
+camera for 3D sketches. Requires Typst 0.15 or later.
 
 ## Install
 
@@ -46,6 +46,15 @@ these.
 | `pendulum(pivot, length, swing)` | A bob on a string, its rest position and the angle between them. | `pivot`, `bob`, `rest` |
 | `rocket(base)` | An upright rocket with a nozzle. | `nose`, `nozzle`, `side` |
 | `pellet(center)` | A hexagonal lump of mass. | |
+| `dimension(from, to, label)` | A measured length with the label on its middle. | |
+| `spring(from, to)` | A coil spring between two points. | |
+| `mass-block(center, size)` | A block of mass with an optional `label`. | |
+| `pulley(center, radius)` | A wheel and its axle. | |
+
+`projection(azimuth, elevation)` returns a function from a point `(x, y, z)` to
+the page, seen by an orthographic camera. `orbit(view, center, u, v)` returns
+the page points of an ellipse in space, for `line(..orbit(...))`.
+[Figure 1.16](../../gallery/cosenza/01-16-rotating-hoop/figure.typ) uses both.
 
 Anchors belong to the group that `name` sets, such as `"pendulum.bob"`.
 [`lib.typ`](lib.typ) documents each argument. The
