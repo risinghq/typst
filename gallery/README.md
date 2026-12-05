@@ -81,7 +81,36 @@ original.
 <tr>
 <td align="center" valign="bottom"><a href="cosenza/02-08-oscillator-potential/figure.typ"><img src="cosenza/02-08-oscillator-potential/figure.png" width="260" alt="2.8 Potential energy of a harmonic oscillator with total energy E"><br>2.8 Potential energy of a harmonic oscillator with total energy E</a></td>
 <td align="center" valign="bottom"><a href="cosenza/02-09-pendulum-amplitude/figure.typ"><img src="cosenza/02-09-pendulum-amplitude/figure.png" width="260" alt="2.9 Simple pendulum with amplitude theta zero"><br>2.9 Simple pendulum with amplitude theta zero</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-01-small-displacement/figure.typ"><img src="cosenza/04-01-small-displacement/figure.png" width="260" alt="4.1 Small displacement about a stable equilibrium"><br>4.1 Small displacement about a stable equilibrium</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/04-02-particle-on-cone/figure.typ"><img src="cosenza/04-02-particle-on-cone/figure.png" width="260" alt="4.2 Small oscillations of a particle on a cone"><br>4.2 Small oscillations of a particle on a cone</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-03-potential-bowl/figure.typ"><img src="cosenza/04-03-potential-bowl/figure.png" width="260" alt="4.3 A potential of two coordinates and its equilibrium"><br>4.3 A potential of two coordinates and its equilibrium</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-04-coupled-masses/figure.typ"><img src="cosenza/04-04-coupled-masses/figure.png" width="260" alt="4.4 Two masses joined by horizontal springs"><br>4.4 Two masses joined by horizontal springs</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/04-05-double-pendulum/figure.typ"><img src="cosenza/04-05-double-pendulum/figure.png" width="260" alt="4.5 Double pendulum"><br>4.5 Double pendulum</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-06-triatomic-molecule/figure.typ"><img src="cosenza/04-06-triatomic-molecule/figure.png" width="260" alt="4.6 Linear triatomic model of the CO2 molecule"><br>4.6 Linear triatomic model of the CO2 molecule</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-07-translation-mode/figure.typ"><img src="cosenza/04-07-translation-mode/figure.png" width="260" alt="4.7 Triatomic molecule: uniform translation"><br>4.7 Triatomic molecule: uniform translation</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/04-08-symmetric-mode/figure.typ"><img src="cosenza/04-08-symmetric-mode/figure.png" width="260" alt="4.8 Triatomic molecule: symmetric stretching mode"><br>4.8 Triatomic molecule: symmetric stretching mode</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-09-antisymmetric-mode/figure.typ"><img src="cosenza/04-09-antisymmetric-mode/figure.png" width="260" alt="4.9 Triatomic molecule: antisymmetric stretching mode"><br>4.9 Triatomic molecule: antisymmetric stretching mode</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-10-sliding-pendulum/figure.typ"><img src="cosenza/04-10-sliding-pendulum/figure.png" width="260" alt="4.10 Pendulum with a horizontally sliding support"><br>4.10 Pendulum with a horizontally sliding support</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/04-11-sliding-pendulum-translation/figure.typ"><img src="cosenza/04-11-sliding-pendulum-translation/figure.png" width="260" alt="4.11 Sliding pendulum: translation mode"><br>4.11 Sliding pendulum: translation mode</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-12-sliding-pendulum-opposed/figure.typ"><img src="cosenza/04-12-sliding-pendulum-opposed/figure.png" width="260" alt="4.12 Sliding pendulum: opposed mode"><br>4.12 Sliding pendulum: opposed mode</a></td>
+<td align="center" valign="bottom"><a href="cosenza/04-13-vertical-oscillators/figure.typ"><img src="cosenza/04-13-vertical-oscillators/figure.png" width="260" alt="4.13 Two vertically coupled harmonic oscillators"><br>4.13 Two vertically coupled harmonic oscillators</a></td>
+</tr>
+<tr>
 <td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
+<td align="center" valign="bottom"><a href="cosenza/a-01-galilean-frames/figure.typ"><img src="cosenza/a-01-galilean-frames/figure.png" width="260" alt="A.1 Galilean transformation between inertial frames"><br>A.1 Galilean transformation between inertial frames</a></td>
+<td align="center" valign="bottom"><a href="cosenza/a-02-light-pulse/figure.typ"><img src="cosenza/a-02-light-pulse/figure.png" width="260" alt="A.2 Light pulse emitted when the origins coincide"><br>A.2 Light pulse emitted when the origins coincide</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/a-03-length-contraction/figure.typ"><img src="cosenza/a-03-length-contraction/figure.png" width="260" alt="A.3 Length contraction"><br>A.3 Length contraction</a></td>
+<td align="center" valign="bottom"><a href="cosenza/a-04-proper-time/figure.typ"><img src="cosenza/a-04-proper-time/figure.png" width="260" alt="A.4 Proper time between two events at one place"><br>A.4 Proper time between two events at one place</a></td>
 </tr>
 </table>
 

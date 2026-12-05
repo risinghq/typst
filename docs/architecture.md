@@ -50,6 +50,11 @@ and runs the command on them.
 Each figure is a `gallery/<group>/<name>/figure.typ` beside its rendered image.
 Figures that plot a trajectory integrate it with
 [`ode.typ`](../gallery/lib/ode.typ). The double pendulum's equations are in
-[`double-pendulum.typ`](../gallery/lib/double-pendulum.typ).
+[`double-pendulum.typ`](../gallery/lib/double-pendulum.typ). Figures that
+repeat one drawing share it from `gallery/lib/`:
+[`frames.typ`](../gallery/lib/frames.typ) for reference frames,
+[`chain.typ`](../gallery/lib/chain.typ) for masses and springs on a line, and
+[`molecule.typ`](../gallery/lib/molecule.typ) for the modes of a linear
+molecule.
 [`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
 and generates [`gallery/README.md`](../gallery/README.md).
