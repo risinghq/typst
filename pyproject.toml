@@ -1,36 +1,29 @@
-[project]
-name = "figlint"
-version = "0.1.0"
-description = "Find overlapping, crossed, hidden and clipped labels in compiled figures"
-readme = "README.md"
-license = "MIT"
-requires-python = ">=3.12"
-dependencies = [
-    "pypdfium2>=5.15.2",
-]
+[tool.uv.workspace]
+members = ["tools/figlint"]
 
-[project.scripts]
-figlint = "figlint.cli:main"
+[tool.uv.sources]
+figlint = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "figlint",
+    "pillow>=13.0.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
 
 [tool.ruff]
 line-length = 100
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "B", "I", "UP", "SIM", "RUF"]
 
 [tool.basedpyright]
-include = ["src", "tests", "scripts"]
+include = ["tools/figlint/src", "tools/figlint/tests", "scripts"]
 typeCheckingMode = "strict"
 reportMissingTypeStubs = false
 
-[build-system]
-requires = ["uv_build>=0.12,<0.14"]
-build-backend = "uv_build"
-
-[dependency-groups]
-dev = [
-    "basedpyright>=1.40.2",
-    "pillow>=13.0.0",
-    "pytest>=9.2.0",
-    "ruff>=0.17.6",
-]
+[tool.pytest]
+testpaths = ["tools/figlint/tests"]

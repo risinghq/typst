@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
-    tags: ['*']
+    tags: ['figlint-*']
 
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          test "$(uv version --short)" = "$TAG"
-          uv build --wheel
-          gh release create "$TAG" dist/*.whl --verify-tag --title "figlint $TAG" --generate-notes
+          version=$(uv version --package figlint --short)
+          test "figlint-$version" = "$TAG"
+          uv build --package figlint --wheel
+          gh release create "$TAG" dist/*.whl --verify-tag --title "figlint $version" --generate-notes

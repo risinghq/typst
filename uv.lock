@@ -2,6 +2,20 @@ version = 1
 revision = 5
 requires-python = ">=3.12"
 
+[manifest]
+members = [
+    "figlint",
+]
+
+[manifest.dependency-groups]
+dev = [
+    { name = "basedpyright", specifier = ">=1.40.2" },
+    { name = "figlint", editable = "tools/figlint" },
+    { name = "pillow", specifier = ">=13.0.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.6" },
+]
+
 [[package]]
 name = "basedpyright"
 version = "1.40.2"
@@ -26,29 +40,13 @@ wheels = [
 [[package]]
 name = "figlint"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "tools/figlint" }
 dependencies = [
     { name = "pypdfium2" },
 ]
 
-[package.dev-dependencies]
-dev = [
-    { name = "basedpyright" },
-    { name = "pillow" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
 [package.metadata]
 requires-dist = [{ name = "pypdfium2", specifier = ">=5.15.2" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "basedpyright", specifier = ">=1.40.2" },
-    { name = "pillow", specifier = ">=13.0.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
-]
 
 [[package]]
 name = "iniconfig"
