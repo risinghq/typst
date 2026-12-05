@@ -52,6 +52,14 @@ these.
 | `pulley(center, radius)` | A wheel and its axle. | |
 | `particle(center)` | A dot with an optional `label`. | |
 | `axes(view, lengths)` | The three labelled axes of a 3D view. | |
+| `plane-axes(x, y)` | The two axes of a plane figure, each from `(tail, head)`. | |
+| `guides(point)` | Dotted lines from a point to both axes, with labels `x` and `y`. | |
+| `callout(from, to, label)` | A label with a short arrow to what it names. | |
+
+`trace(point, from, to)` samples a function into points, for
+`line(..trace(...))`.
+[Figure 1.25](../../gallery/cosenza/01-25-cycloid/figure.typ) draws a cycloid
+with it.
 
 A view is a function from a point `(x, y, z)` to the page. `oblique()` is the
 textbook's slanted view, and `projection(azimuth, elevation)` is an

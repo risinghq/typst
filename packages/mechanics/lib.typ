@@ -108,13 +108,54 @@
   }
 }
 
+/// The points `point(t)` for `t` from `from` to `to`. Pass them to `line` as
+/// `..trace(...)`.
+#let trace(point, from, to, samples: 72) = {
+  range(samples + 1).map(i => point(from + (to - from) * (i / samples)))
+}
+
 /// Page points along an ellipse in space, `center + u cos t + v sin t` for `t`
 /// from `from` to `to`. Pass them to `line` as `..orbit(...)`.
 #let orbit(view, center, u, v, from: 0deg, to: 360deg, samples: 72) = {
-  range(samples + 1).map(i => {
-    let t = from + (to - from) * (i / samples)
-    view(range(3).map(k => center.at(k) + u.at(k) * calc.cos(t) + v.at(k) * calc.sin(t)))
-  })
+  let point(t) = view(
+    range(3).map(k => center.at(k) + u.at(k) * calc.cos(t) + v.at(k) * calc.sin(t)),
+  )
+  trace(point, from, to, samples: samples)
+}
+
+/// The two axes of a plane figure. `x` and `y` are the `(tail, head)`
+/// coordinates of each axis, so a `y` that ends below its tail points down.
+#let plane-axes(x, y, labels: ($x$, $y$)) = {
+  let (left, right) = x
+  let (tail, head) = y
+  vector((left, 0), (right, 0), label: labels.at(0))
+  vector(
+    (0, tail),
+    (0, head),
+    label: labels.at(1),
+    anchor: if head > tail { "south" } else { "east" },
+  )
+}
+
+/// Dotted lines from `point` to both plane axes, with a label at each foot.
+#let guides(point, x: none, y: none) = {
+  import cetz.draw: content, line
+  let (across, up) = point
+  line((across, 0), point, (0, up), stroke: (dash: "dotted", thickness: 0.7pt))
+  if x != none {
+    content((across, 0), x, anchor: "north", padding: 0.12)
+  }
+  if y != none {
+    content((0, up), y, anchor: "east", padding: 0.12)
+  }
+}
+
+/// A label at `from` with a short arrow to the thing it names at `to`.
+/// `anchor` names the side of the label that faces the arrow.
+#let callout(from, to, label, anchor: "south") = {
+  import cetz.draw: content, line
+  line(from, to, stroke: 0.5pt, mark: (end: "stealth", fill: black, scale: 0.5))
+  content(from, label, anchor: anchor, padding: 0.06)
 }
 
 /// A wide filled arrow, as textbooks draw the acceleration of a frame.
