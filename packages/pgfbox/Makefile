@@ -4,9 +4,9 @@ WASM_TARGET = wasm32-unknown-unknown
 all: wasm tex
 
 wasm:
-	cargo build --locked --release -p panfig --target $(WASM_TARGET)
+	cargo build --locked --release -p pgfbox --target $(WASM_TARGET)
 	wasm-opt -Oz --enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals \
-		-o panfig.wasm target/$(WASM_TARGET)/release/panfig.wasm
+		-o pgfbox.wasm target/$(WASM_TARGET)/release/pgfbox.wasm
 
 tex:
 	python3 tex/build.py
@@ -18,7 +18,7 @@ check:
 	python3 tests/diagnostics.py
 
 package: all
-	tar -czf target/package.tar.gz --transform 's,^,panfig/,' \
+	tar -czf target/package.tar.gz --transform 's,^,pgfbox/,' \
 		typst.toml lib.typ README.md LICENSE \
-		panfig.wasm latex.wasm rust-tikz.LICENSE \
+		pgfbox.wasm latex.wasm rust-tikz.LICENSE \
 		$$(git ls-files examples)

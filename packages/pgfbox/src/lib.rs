@@ -1,4 +1,4 @@
-use panfig_image as image;
+use pgfbox_image as image;
 
 mod drawing;
 mod labels;

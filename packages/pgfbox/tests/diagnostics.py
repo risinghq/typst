@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def check_fit(directory):
     entry = directory / "fit.typ"
-    entry.write_text(r'''#import "/lib.typ": panfig
+    entry.write_text(r"""#import "/lib.typ": pgfbox
 #set page(width: 64pt, height: 64pt, margin: 0pt)
 #let drawing = ```svg
 <svg xmlns="http://www.w3.org/2000/svg" width="80pt" height="40pt" viewBox="0 0 80 40">
@@ -20,13 +20,18 @@ def check_fit(directory):
 </svg>
 ```
 #for fit in ("cover", "contain", "stretch") {
-  for render in (panfig, image) {
+  for render in (pgfbox, image) {
     page(render(bytes(drawing.text), width: 64pt, height: 64pt, fit: fit))
   }
-}''')
-    run(["typst", "compile", "--root", ROOT, "--ppi", "72", entry, directory / "fit-{p}.png"], check=True)
+}""")
+    run(
+        ["typst", "compile", "--root", ROOT, "--ppi", "72", entry, directory / "fit-{p}.png"],
+        check=True,
+    )
     for page in (1, 3, 5):
-        assert (directory / f"fit-{page}.png").read_bytes() == (directory / f"fit-{page + 1}.png").read_bytes()
+        assert (directory / f"fit-{page}.png").read_bytes() == (
+            directory / f"fit-{page + 1}.png"
+        ).read_bytes()
 
 
 def check_tex_glyphs(directory):
@@ -41,18 +46,26 @@ def check_tex_glyphs(directory):
         r"$\scriptstyle\sum$",
     ]
     pages = "\n#pagebreak()\n".join(
-        '#panfig(preamble: "", "\\\\begin{pgfpicture}'
+        '#pgfbox(preamble: "", "\\\\begin{pgfpicture}'
         "\\\\pgfpathrectangle{\\\\pgfpointorigin}{\\\\pgfqpoint{40bp}{20bp}}\\\\pgfusepath{use as bounding box}"
         + ("\\def\\body{" + body + "}").replace("\\", "\\\\")
         + '\\\\pgftext[at={\\\\pgfqpoint{20bp}{10bp}}]{\\\\body}\\\\end{pgfpicture}")'
         for body in bodies
     )
     entry = directory / "glyphs.typ"
-    entry.write_text('#import "/lib.typ": panfig\n#set page(width: 40pt, height: 20pt, margin: 0pt)\n' + pages)
-    result = run(["typst", "compile", "--root", ROOT, "--ppi", "288", entry, directory / "glyphs-{p}.png"],
-                 check=True, capture_output=True, text=True)
+    entry.write_text(
+        '#import "/lib.typ": pgfbox\n#set page(width: 40pt, height: 20pt, margin: 0pt)\n' + pages
+    )
+    result = run(
+        ["typst", "compile", "--root", ROOT, "--ppi", "288", entry, directory / "glyphs-{p}.png"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     assert not result.stderr, result.stderr
-    implicit, boxed, italic, upright = ((directory / f"glyphs-{p}.png").read_bytes() for p in range(1, 5))
+    implicit, boxed, italic, upright = (
+        (directory / f"glyphs-{p}.png").read_bytes() for p in range(1, 5)
+    )
 
     assert implicit == boxed, "characters after a font change are misplaced"
     assert italic != upright, "math italic renders upright"
@@ -61,12 +74,12 @@ def check_tex_glyphs(directory):
 def check_preamble(directory):
     """a macro from the preamble resolves, whether it is a string or a raw block."""
     entry = directory / "preamble.typ"
-    entry.write_text(r'''#import "/lib.typ": panfig
+    entry.write_text(r"""#import "/lib.typ": pgfbox
 #let figure = "\\begin{pgfpicture}\\pgftext{\\mark}\\end{pgfpicture}"
-#panfig(figure, preamble: "\\def\\mark{ok}")
-#panfig(figure, preamble: ```latex
+#pgfbox(figure, preamble: "\\def\\mark{ok}")
+#pgfbox(figure, preamble: ```latex
 \def\mark{ok}
-```)''')
+```)""")
     run(["typst", "compile", "--root", ROOT, entry, directory / "preamble.pdf"], check=True)
 
 
@@ -86,46 +99,57 @@ def main():
         deps = directory / "deps.json"
         run(
             [
-                "typst", "compile", "--root", ROOT, "--package-path", packages, "--deps", deps,
-                ROOT / "examples/hydrogen.typ", directory / "hydrogen.pdf",
+                "typst",
+                "compile",
+                "--root",
+                ROOT,
+                "--package-path",
+                packages,
+                "--deps",
+                deps,
+                ROOT / "examples/hydrogen.typ",
+                directory / "hydrogen.pdf",
             ],
             cwd=ROOT,
             check=True,
         )
         inputs = {(ROOT / p).resolve() for p in json.loads(deps.read_text())["inputs"]}
         assert {ROOT / f"examples/hydrogen-img{i}.png" for i in range(4)} <= inputs
-        assert ROOT / "panfig.wasm" in inputs
+        assert ROOT / "pgfbox.wasm" in inputs
         assert ROOT / "latex.wasm" not in inputs
 
         source = directory / "input.cetz"
         source.write_text("let x = 1")
         (directory / "img.svg").write_text('<svg width="-1pt" height="1pt"/>')
         cases = [
-            ('#panfig("img.svg", preamble: "")', "preamble applies to PGF and TikZ input only"),
-            ('#panfig("\\\\relax", preamble: [text])', "Pass preamble as a string or a raw code block"),
-            (r'#panfig("\\relax", preamble: "\\usepackage{absent}")', "absent.sty"),
-            ('#panfig("input.cetz", load: (:))', "unexpected argument: load"),
+            ('#pgfbox("img.svg", preamble: "")', "preamble applies to PGF and TikZ input only"),
             (
-                '#panfig("input.cetz", labels: (:))',
+                '#pgfbox("\\\\relax", preamble: [text])',
+                "Pass preamble as a string or a raw code block",
+            ),
+            (r'#pgfbox("\\relax", preamble: "\\usepackage{absent}")', "absent.sty"),
+            ('#pgfbox("input.cetz", load: (:))', "unexpected argument: load"),
+            (
+                '#pgfbox("input.cetz", labels: (:))',
                 "unexpected argument: labels",
             ),
-            ('#panfig("input.cetz")', "Use CeTZ canvases directly"),
+            ('#pgfbox("input.cetz")', "Use CeTZ canvases directly"),
             (
-                r'#panfig("\\IfFileExists{opt.tex}{}{}\\undefinedcmd")',
+                r'#pgfbox("\\IfFileExists{opt.tex}{}{}\\undefinedcmd")',
                 "Undefined control sequence",
             ),
             (
-                r'#panfig("\\input{absent}", resolve: p => path(p))',
-                'file not found',
+                r'#pgfbox("\\input{absent}", resolve: p => path(p))',
+                "file not found",
             ),
             (
-                r'#panfig("\\relax\\begin{pgfpicture}\\pgftext{\\includegraphics{img.svg}}\\end{pgfpicture}", '
-                r'resolve: p => path(p))',
+                r'#pgfbox("\\relax\\begin{pgfpicture}\\pgftext{\\includegraphics{img.svg}}\\end{pgfpicture}", '
+                r"resolve: p => path(p))",
                 "invalid intrinsic dimensions",
             ),
         ]
         for body, expected in cases:
-            entry.write_text('#import "/lib.typ": panfig\n' + body)
+            entry.write_text('#import "/lib.typ": pgfbox\n' + body)
             result = run(
                 [
                     "typst",
@@ -139,15 +163,11 @@ def main():
                 text=True,
             )
             if result.returncode == 0 or expected not in result.stderr:
-                raise RuntimeError(
-                    f"{body}\nExpected {expected!r}, got {result.stderr}"
-                )
+                raise RuntimeError(f"{body}\nExpected {expected!r}, got {result.stderr}")
         source = directory / "input.svg"
-        source.write_text(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="2pt" height="3pt"/>'
-        )
+        source.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="2pt" height="3pt"/>')
         entry.write_text(
-            '#import "/lib.typ": panfig\n#context assert.eq(measure(panfig("input.svg")), (width: 2pt, height: 3pt))'
+            '#import "/lib.typ": pgfbox\n#context assert.eq(measure(pgfbox("input.svg")), (width: 2pt, height: 3pt))'
         )
         run(
             [
@@ -162,16 +182,16 @@ def main():
         )
         warnings = [
             (
-                r'#panfig("\\begin{pgfpicture}\\pgftext{\\fontspec{MissingPanfigFont}Hi}\\end{pgfpicture}")',
-                "unknown font family: missingpanfigfont",
+                r'#pgfbox("\\begin{pgfpicture}\\pgftext{\\fontspec{MissingPgfboxFont}Hi}\\end{pgfpicture}")',
+                "unknown font family: missingpgfboxfont",
             ),
             (
-                r'#panfig("\\begin{pgfpicture}\\def\\dyn{\\font\\f=absentfont10\\relax\\f Hi}\\pgftext{\\dyn}\\end{pgfpicture}")',
+                r'#pgfbox("\\begin{pgfpicture}\\def\\dyn{\\font\\f=absentfont10\\relax\\f Hi}\\pgftext{\\dyn}\\end{pgfpicture}")',
                 "unknown font family: absentfont10",
             ),
         ]
         for body, expected in warnings:
-            entry.write_text('#import "/lib.typ": panfig\n' + body)
+            entry.write_text('#import "/lib.typ": pgfbox\n' + body)
             result = run(
                 [
                     "typst",

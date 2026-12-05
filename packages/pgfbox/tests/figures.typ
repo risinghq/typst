@@ -1,4 +1,4 @@
-#import "../lib.typ": panfig
+#import "../lib.typ": pgfbox
 
 #let pgf(body) = "\\begin{pgfpicture}" + body + "\\end{pgfpicture}"
 // a TeX primitive exercises the engine fallback alongside the native PGF reader.
@@ -13,7 +13,7 @@
   for prefix in prefixes {
     assert(
       calc.abs(
-        measure(panfig(
+        measure(pgfbox(
           prefix + pgf("\\pgftext{" + mono + "}"),
         )).width
           - w,
@@ -21,7 +21,7 @@
         < 0.01pt,
     )
     let height(body) = {
-      measure(panfig(prefix + pgf("\\pgftext{" + body + "}"))).height
+      measure(pgfbox(prefix + pgf("\\pgftext{" + body + "}"))).height
     }
     assert(height("Hg") > height("H") + 1pt)
   }
@@ -39,7 +39,7 @@
 #let shifted = pgf(
   "\\pgftransformshift{\\pgfpoint{5bp}{6bp}}\\pgfcoordinate{peak}{\\pgfpoint{10bp}{20bp}}\\pgftext[at={\\pgfpointanchor{peak}{center}}]{Native}",
 )
-#figure(panfig(shifted))
+#figure(pgfbox(shifted))
 #let spectrum = ```svg
 <svg xmlns="http://www.w3.org/2000/svg" width="120pt" height="54pt" viewBox="0 0 120 54">
   <defs>
@@ -58,7 +58,7 @@
     it
   }
   show "peak": [$E_"max"$]
-  panfig(spectrum)
+  pgfbox(spectrum)
 }
 
 #let inkscape = ```svg
@@ -72,8 +72,8 @@
   <rect x="16" width="3" height="5"/>
 </svg>
 ```
-#panfig(inkscape)
-#context assert.eq(measure(panfig(inkscape)), (width: 80pt, height: 40pt))
+#pgfbox(inkscape)
+#context assert.eq(measure(pgfbox(inkscape)), (width: 80pt, height: 40pt))
 #context {
   let svg = bytes(spectrum.text)
   for options in (
@@ -82,7 +82,7 @@
     (width: 80pt, height: 60pt, fit: "contain"), (width: 80pt, height: 60pt, fit: "stretch"),
   ) {
     for region in ((:), (width: 120pt, height: 80pt), (width: 60pt, height: 20pt)) {
-      let actual = measure(panfig(svg, ..options), ..region)
+      let actual = measure(pgfbox(svg, ..options), ..region)
       let expected = measure(image(svg, ..options), ..region)
       assert(calc.abs(actual.width - expected.width) < 0.001pt)
       assert(calc.abs(actual.height - expected.height) < 0.001pt)
@@ -90,13 +90,13 @@
   }
 }
 
-#panfig("\\begin{tikzpicture}\\node (dot) at (1,2) {Native};\\end{tikzpicture}")
+#pgfbox("\\begin{tikzpicture}\\node (dot) at (1,2) {Native};\\end{tikzpicture}")
 
 #let dense = pgf(
   "\\pgfpathcircle{\\pgfpointorigin}{1bp}\\pgfusepath{stroke}" * 150
     + "\\pgftext{Native}",
 )
-#panfig(dense)
+#pgfbox(dense)
 #context {
   let kinds = query(metadata).map(it => it.value)
   assert.eq(kinds, (
@@ -119,14 +119,14 @@
 #let resolve-test-file(name) = path("fixtures/" + name)
 #context {
   for prefix in prefixes {
-    let size = measure(panfig(
+    let size = measure(pgfbox(
       prefix + pgf("\\input{sub/one.tex}"),
       resolve: resolve-test-file,
     ))
     assert(calc.abs(size.width - 2pt) < 0.01pt)
     assert(calc.abs(size.height - 1pt) < 0.01pt)
   }
-  assert.eq(measure(panfig(raw(read("fixtures/icon.svg"), lang: "svg"))), (
+  assert.eq(measure(pgfbox(raw(read("fixtures/icon.svg"), lang: "svg"))), (
     width: 2pt,
     height: 1pt,
   ))
@@ -135,8 +135,8 @@
     "\\pgfcoordinate{a.b}{\\pgfpointorigin}",
     "\\pgfpathcircle{\\pgfpointorigin}{0pt}\\pgfusepath{stroke}",
     "\\pgfpathmoveto{\\pgfpointorigin}\\pgfpathclose\\pgfusepath{stroke}",
-  ) { let _ = measure(panfig(pgf(body))) }
-  let node = panfig("\\begin{tikzpicture}\\node {中文};\\end{tikzpicture}")
+  ) { let _ = measure(pgfbox(pgf(body))) }
+  let node = pgfbox("\\begin{tikzpicture}\\node {中文};\\end{tikzpicture}")
   assert(measure(node).width > 0pt)
 }
 
@@ -148,7 +148,7 @@
 ```
 #context {
   let w = measure(text(size: (12 * 72 / 72.27) * 1pt, "120")).width
-  assert(calc.abs(measure(panfig(tick)).width - w) < 0.01pt)
+  assert(calc.abs(measure(pgfbox(tick)).width - w) < 0.01pt)
 }
 
 // keep math native inside the full-picture clip.
@@ -157,14 +157,14 @@
     metadata("lifted math")
     it
   }
-  panfig(pgf("\\pgftext{$P_{4\\ell}(r) = r^2 |R_{4\\ell}(r)|^2$}"))
-  panfig(pgf("\\pgftext{$\\|\\psi\\| + \\left|\\frac{a}{b}\\right| + \\big|x\\big|$}"))
+  pgfbox(pgf("\\pgftext{$P_{4\\ell}(r) = r^2 |R_{4\\ell}(r)|^2$}"))
+  pgfbox(pgf("\\pgftext{$\\|\\psi\\| + \\left|\\frac{a}{b}\\right| + \\big|x\\big|$}"))
   let clipped = pgf("\\pgfpathrectangle{\\pgfpointorigin}{\\pgfqpoint{80bp}{40bp}}\\pgfusepath{use as bounding box, clip}\\pgftext[at={\\pgfqpoint{40bp}{20bp}},rotate=90]{$x / a_0$}")
-  for prefix in prefixes { panfig(prefix + clipped) }
+  for prefix in prefixes { pgfbox(prefix + clipped) }
 }
 
 #context {
-  let picture(body) = measure(panfig(pgf(body), resolve: resolve-test-file))
+  let picture(body) = measure(pgfbox(pgf(body), resolve: resolve-test-file))
   let stamp = "\\pgftext[left,bottom]{\\includegraphics[width=4bp,height=2bp]{icon.svg}}"
   let rect = "\\pgfpathrectangle{\\pgfqpoint{3bp}{6bp}}{\\pgfqpoint{5bp}{7bp}}"
   assert.eq(picture(rect + "\\pgfusepath{use as bounding box,clip}" + stamp),
@@ -187,22 +187,22 @@
 
   let percent = tick.text.replace("120}}", "120%}}")
   let expected = measure(text(size: (12 * 72 / 72.27) * 1pt, "120%"))
-  assert(calc.abs(measure(panfig(percent)).width - expected.width) < 0.01pt)
+  assert(calc.abs(measure(pgfbox(percent)).width - expected.width) < 0.01pt)
 
   let styled = pgf(
     "\\definecolor{g}{gray}{0.5}\\pgfsetmiterlimit{3}\\pgfsetfillcolor{g}\\pgfsetfillopacity{0.5}"
       + "\\pgftext{\\fontsize{10}{12}\\bfseries\\itshape\\selectfont Hi}",
   )
-  assert(measure(panfig(styled)).width > 0pt)
+  assert(measure(pgfbox(styled)).width > 0pt)
 
   // binding resolve once must keep working for filenames, paths, raw blocks and inline strings.
-  let bound = panfig.with(resolve: p => path(p))
-  let expected-fig = measure(panfig("figure.pgf"))
+  let bound = pgfbox.with(resolve: p => path(p))
+  let expected-fig = measure(pgfbox("figure.pgf"))
   assert.eq(measure(bound("figure.pgf")), expected-fig)
   let half = measure(bound("figure.pgf", width: 50%), width: expected-fig.width)
   assert.eq(half.width, expected-fig.width / 2)
   assert(calc.abs(half.height - expected-fig.height / 2) < 0.001pt)
   assert.eq(measure(bound(path("figure.pgf"))), expected-fig)
-  assert.eq(measure(bound(spectrum)), measure(panfig(spectrum)))
-  assert.eq(measure(bound(pgf("\\pgftext{Hi}"))), measure(panfig(pgf("\\pgftext{Hi}"))))
+  assert.eq(measure(bound(spectrum)), measure(pgfbox(spectrum)))
+  assert.eq(measure(bound(pgf("\\pgftext{Hi}"))), measure(pgfbox(pgf("\\pgftext{Hi}"))))
 }

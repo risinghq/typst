@@ -359,7 +359,7 @@ fn placeholder(
     prefix: &str,
     label: HostLabel,
 ) -> String {
-    let key = format!("panfig-label-{prefix}-{}", labels.len());
+    let key = format!("pgfbox-label-{prefix}-{}", labels.len());
     let command = format!(r"\csname {key}\endcsname{{}}");
     labels.push((key, label));
     command

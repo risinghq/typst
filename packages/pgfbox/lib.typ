@@ -1,7 +1,7 @@
 // import external figures into the current Typst layout context.
-#let panfig = {
+#let pgfbox = {
   import "@preview/typwire:0.2.0"
-  let wasm = plugin("panfig.wasm")
+  let wasm = plugin("pgfbox.wasm")
 
   let escape(s) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
   let number(size) = json.encode(size / 1pt)
@@ -66,7 +66,7 @@
       let content = if "math" in r { r.math } else { r.text }
       "<tspan" + w + i + c + ">" + escape(content) + "</tspan>"
     }).join("")
-    let body = ("<text data-panfig-label=\"" + id + "\" x=\"" + number(entry.x) + "\" y=\"" + number(entry.y + entry.ascent)
+    let body = ("<text data-pgfbox-label=\"" + id + "\" x=\"" + number(entry.x) + "\" y=\"" + number(entry.y + entry.ascent)
       + "\" font-family=\"" + escape(family) + "\" font-size=\"" + number(em)
       + "\" font-weight=\"" + str(weight) + "\" font-style=\"" + text.style + "\" fill=\"currentColor"
       + "\" xml:space=\"preserve\">" + spans + "</text>")

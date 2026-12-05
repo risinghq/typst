@@ -472,7 +472,7 @@ impl Page {
                     )?
                 }
             }
-        } else if let Some(s) = cmd.strip_prefix("panfig:image ") {
+        } else if let Some(s) = cmd.strip_prefix("pgfbox:image ") {
             let mut a = s.splitn(3, ' ');
             let mut dim = || {
                 a.next()

@@ -1,6 +1,6 @@
 //! host the snapshot of e-TeX and PGF in the Typst plugin's linear memory.
 #![cfg(target_arch = "wasm32")]
-use panfig_image as image;
+use pgfbox_image as image;
 mod svg;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use std::{cell::RefCell, collections::HashMap, io::Read, rc::Rc};
@@ -16,7 +16,7 @@ extern "C" {
 }
 
 const TEX_MEMORY: usize = 1100 * 65536;
-const OUT: &str = "panfig.dvi";
+const OUT: &str = "pgfbox.dvi";
 
 #[derive(Default)]
 struct Handle {
@@ -277,8 +277,8 @@ struct Runtime {
 
 thread_local! { static RUNTIME: RefCell<Runtime> = RefCell::default(); }
 
-const FORMAT: &[u8] = include_bytes!(env!("PANFIG_FORMAT"));
-const TEXMF: &[u8] = include_bytes!(env!("PANFIG_TEXMF"));
+const FORMAT: &[u8] = include_bytes!(env!("PGFBOX_FORMAT"));
+const TEXMF: &[u8] = include_bytes!(env!("PGFBOX_TEXMF"));
 
 /// initialize an immutable Typst plugin transition, shared by all compilations.
 #[wasm_minimal_protocol::wasm_func]
@@ -336,11 +336,11 @@ pub fn compile(source: &[u8], files: &[u8]) -> Result<Vec<u8>, String> {
             let (w, h) = image::image_dimensions(&bytes, mime)?;
             let key = images.len().to_string();
             fs.data.insert(
-                format!("{name}.panfig-size"),
-                Rc::new(format!(r"\expandafter\def\csname Gin@urx\endcsname{{{w}}}\expandafter\def\csname Gin@ury\endcsname{{{h}}}\expandafter\def\csname panfigimagefile\endcsname{{{key}}}%").into_bytes()),
+                format!("{name}.pgfbox-size"),
+                Rc::new(format!(r"\expandafter\def\csname Gin@urx\endcsname{{{w}}}\expandafter\def\csname Gin@ury\endcsname{{{h}}}\expandafter\def\csname pgfboximagefile\endcsname{{{key}}}%").into_bytes()),
             );
             fs.data.insert(name.clone(), Rc::new(b"% image\n".to_vec()));
-            let image = if mime == "image/svg+xml" && name.starts_with("panfig-label-") {
+            let image = if mime == "image/svg+xml" && name.starts_with("pgfbox-label-") {
                 let src = std::str::from_utf8(&bytes).map_err(|e| e.to_string())?;
                 let doc = roxmltree::Document::parse(src).map_err(|e| e.to_string())?;
                 let content = doc
@@ -361,20 +361,20 @@ pub fn compile(source: &[u8], files: &[u8]) -> Result<Vec<u8>, String> {
         }
     }
     fs.data.insert(
-        "panfig.tex".into(),
+        "pgfbox.tex".into(),
         Rc::new(
             [b"\n".as_slice(), include_bytes!("../picture.tex"), b"\n", source].concat(),
         ),
     );
     fs.data
-        .insert("TTY:".into(), Rc::new(b" panfig.tex\n\\end\n".to_vec()));
+        .insert("TTY:".into(), Rc::new(b" pgfbox.tex\n\\end\n".to_vec()));
     FS.set(fs);
     unsafe { run_tex() };
     FS.with_borrow(|f| {
         if let Some(error) = &f.io_error {
             return Err(error.clone());
         }
-        let log = f.data.get("panfig.log").map_or(f.log.as_slice(), |b| b.as_slice());
+        let log = f.data.get("pgfbox.log").map_or(f.log.as_slice(), |b| b.as_slice());
         let log = String::from_utf8_lossy(log);
         if unsafe { tex_history() } >= 2 {
             let i = log
@@ -403,12 +403,12 @@ pub fn compile(source: &[u8], files: &[u8]) -> Result<Vec<u8>, String> {
                 })
                 .or_else(|| {
                     first
-                        .split_once("Missing panfig image: ")
+                        .split_once("Missing pgfbox image: ")
                         .map(|(_, s)| s.trim_end_matches('.'))
                 });
             let mut missing = Vec::new();
             if let Some(name) = wanted {
-                let name = name.strip_suffix(".panfig-size").unwrap_or(name);
+                let name = name.strip_suffix(".pgfbox-size").unwrap_or(name);
                 if f.missed.iter().any(|p| p == name)
                     && std::path::Path::new(name).extension().is_some()
                 {

@@ -1,5 +1,5 @@
 [package]
-name = "panfig-tex"
+name = "pgfbox-tex"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
@@ -11,7 +11,7 @@ doctest = false
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 dvi = "0.2.2"
-panfig-image = { path = "../image" }
+pgfbox-image = { path = "../image" }
 roxmltree = "0.20"
 serde = { version = "1", features = ["derive"] }
 base64 = "0.22"

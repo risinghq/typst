@@ -116,7 +116,7 @@ impl<'a> Paint<'a> {
 }
 
 fn text_layer<'a>(n: Element<'a>, mut paint: Paint<'a>, tex: bool) -> Option<Value> {
-    paint.apply(n, &["x", "y", "data-panfig-label"])?;
+    paint.apply(n, &["x", "y", "data-pgfbox-label"])?;
     // a positioned tspan is common in single-line Inkscape labels.
     let span = n.first_element_child().filter(|c| {
         c.has_tag_name("tspan")
@@ -124,7 +124,7 @@ fn text_layer<'a>(n: Element<'a>, mut paint: Paint<'a>, tex: bool) -> Option<Val
             && n.children()
                 .all(|s| !s.is_text() || s.text().unwrap_or("").trim().is_empty())
     });
-    let marker = n.attribute("data-panfig-label").filter(|_| tex);
+    let marker = n.attribute("data-pgfbox-label").filter(|_| tex);
     let span = span.filter(|_| marker.is_none());
     if let Some(span) = span {
         if span.has_attribute("transform") {
