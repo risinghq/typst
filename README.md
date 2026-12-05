@@ -1,7 +1,7 @@
 # typst-figures
 
 LaTeX physics and TikZ figures redone in Typst, and `figlint`, a linter that
-finds labels a figure draws over, stacks or clips.
+finds labels a figure draws over, stacks, hides or clips.
 
 ## Install
 
@@ -9,7 +9,7 @@ finds labels a figure draws over, stacks or clips.
 [Typst](https://github.com/typst/typst) on `PATH`.
 
 ```sh
-uv tool install git+https://github.com/risinghq/typst-figures
+uv tool install https://github.com/risinghq/typst-figures/releases/download/0.1.0/figlint-0.1.0-py3-none-any.whl
 ```
 
 ## Example

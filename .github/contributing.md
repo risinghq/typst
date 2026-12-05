@@ -23,3 +23,6 @@ A new gallery entry is a directory with `latex.tex` and `figure.typ`, its two
 rendered images, and a section in [`docs/gallery.md`](../docs/gallery.md).
 
 Open a pull request against `master`.
+
+A pushed tag equal to the version in [`pyproject.toml`](../pyproject.toml)
+publishes the wheel as a GitHub release.
