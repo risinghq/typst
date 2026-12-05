@@ -1,4 +1,4 @@
-"""Judge one page. Strokes are tested against glyph boxes, glyphs against each other's ink."""
+"""Judge one page. Strokes are tested against glyph boxes, fills and glyphs against glyph ink."""
 
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -10,6 +10,8 @@ INSET_POINTS = 0.4
 INSET_SHARE = 0.15
 OVERLAP_AREA = 0.25
 CLIP_TOLERANCE = 0.5
+# The share of a glyph's ink a later fill must paint over to hide it.
+HIDDEN_SHARE = 0.25
 
 
 @dataclass(frozen=True)
@@ -23,6 +25,7 @@ class Finding:
 def check_page(page: Page, number: int) -> list[Finding]:
     hits = [
         *(("stroke-through-text", g) for g in _crossed(page)),
+        *(("hidden-text", g) for g in _hidden(page)),
         *(("text-overlap", g) for g in _overlapping(page)),
         *(("clipped-text", g) for g in _outside(page)),
     ]
@@ -47,6 +50,23 @@ def _crossed(page: Page) -> Iterable[Glyph]:
             and any(_passes_through(segment, ink) for segment in shape.segments)
             for shape in page.paths
         ):
+            yield glyph
+
+
+def _hidden(page: Page) -> Iterable[Glyph]:
+    for glyph in page.glyphs:
+        later = [
+            s
+            for s in page.paths
+            if s.hiding_fill and s.order > glyph.order and s.box.intersection(glyph.box).area > 0
+        ]
+        if not later:
+            continue
+        ink = page.ink(glyph.order, glyph.box)
+        covered: set[int] = set()
+        for shape in later:
+            covered |= ink & page.ink(shape.order, glyph.box)
+        if ink and len(covered) >= HIDDEN_SHARE * len(ink):
             yield glyph
 
 

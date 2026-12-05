@@ -33,6 +33,7 @@ A `.pdf` file is read as it is. Any other file is compiled with
 | Rule | Reports |
 | --- | --- |
 | `stroke-through-text` | A stroked line or curve passes through the box of a glyph. A mostly opaque fill painted between the stroke and the text hides the stroke. |
+| `hidden-text` | A mostly opaque fill painted after a glyph covers at least a quarter of its ink. |
 | `text-overlap` | Glyphs of two separately drawn runs of text paint the same pixels. |
 | `clipped-text` | A glyph reaches past the page edge. |
 
@@ -40,8 +41,7 @@ A `.pdf` file is read as it is. Any other file is compiled with
 an empty corner of a box is reported too.
 
 figlint reads text and vector paths. It does not read text or lines inside a
-raster image, and it does not report a filled shape without a stroke that
-covers text.
+raster image.
 
 ## Exit codes
 

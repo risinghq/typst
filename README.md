@@ -25,8 +25,8 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
 
 ## Features
 
-- Reports text crossed by a line or curve, glyphs from separate labels printed
-  over each other, and text past the page edge.
+- Reports text crossed by a line or curve, text covered by a filled shape, glyphs
+  from separate labels printed over each other, and text past the page edge.
 - Reads Typst sources and PDF files, including LaTeX output.
 - Prints JSON with page coordinates for scripts and coding agents.
 - A [gallery](docs/gallery.md) shows LaTeX originals next to Typst versions.

@@ -52,6 +52,31 @@ def test_reports_a_stroke_drawn_over_an_opaque_label(tmp_path: Path):
     assert ("stroke-through-text", "mass") in rules(tmp_path, label + LINE)
 
 
+@pytest.mark.parametrize("stroke", ["none", "1pt"])
+def test_reports_a_filled_shape_drawn_over_a_label(tmp_path: Path, stroke: str):
+    label = "#place(dx: 2cm, dy: 1cm)[mass]\n"
+    cover = f"#place(dx: 1.8cm, dy: 0.8cm, rect(width: 2cm, height: 1cm, fill: blue, stroke: {stroke}))\n"
+
+    assert rules(tmp_path, label + cover) == {("hidden-text", "mass")}
+
+
+def test_ignores_a_see_through_shape_drawn_over_a_label(tmp_path: Path):
+    label = "#place(dx: 2cm, dy: 1cm)[mass]\n"
+    veil = "#place(dx: 1.8cm, dy: 0.8cm, rect(width: 2cm, height: 1cm, fill: blue.transparentize(70%)))\n"
+
+    assert rules(tmp_path, label + veil) == set()
+
+
+def test_ignores_a_filled_shape_beside_a_label_inside_its_box(tmp_path: Path):
+    label = "#place(dx: 2cm, dy: 1cm)[x]\n"
+    # A triangle whose bounding box covers the label while its area stays clear of it.
+    triangle = (
+        "#place(dx: 1cm, dy: 0.5cm, polygon(fill: black, (0cm, 0cm), (0cm, 3cm), (3cm, 3cm)))\n"
+    )
+
+    assert rules(tmp_path, label + triangle) == set()
+
+
 def test_reports_two_labels_on_top_of_each_other(tmp_path: Path):
     labels = "#place(dx: 2cm, dy: 1cm)[force]\n#place(dx: 2.1cm, dy: 1.05cm)[mass]\n"
 
