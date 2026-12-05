@@ -1,6 +1,6 @@
 [package]
 name = "pgfbox"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Xuelin Yang <xuelin@adamanteye.cc>", "RisingHQ"]
 license = "MIT"
 compiler = "0.15.0"

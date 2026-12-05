@@ -13,7 +13,7 @@ clips.
 [Typst](https://github.com/typst/typst) on `PATH`.
 
 ```sh
-uv tool install https://github.com/risinghq/typst/releases/download/0.1.0/figlint-0.1.0-py3-none-any.whl
+uv tool install https://github.com/risinghq/typst/releases/download/figlint-0.2.0/figlint-0.2.0-py3-none-any.whl
 ```
 
 ## Example

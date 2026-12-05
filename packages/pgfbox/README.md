@@ -19,18 +19,18 @@ and places TeX-typeset labels with real Computer Modern metrics. Requires Typst
 The package installs into Typst's `@local` namespace. On Linux:
 
 ```sh
-dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/pgfbox/0.1.0"
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/pgfbox/0.1.1"
 mkdir -p "$dir"
-curl -sSfL https://github.com/risinghq/typst/releases/download/pgfbox-0.1.0/package.tar.gz |
+curl -sSfL https://github.com/risinghq/typst/releases/download/pgfbox-0.1.1/package.tar.gz |
   tar -xz -C "$dir" --strip-components=1
 ```
 
-On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox/0.1.0"`.
+On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox/0.1.1"`.
 
 ## Usage
 
 ```typst
-#import "@local/pgfbox:0.1.0": pgfbox
+#import "@local/pgfbox:0.1.1": pgfbox
 
 #pgfbox(`\begin{tikzpicture}\draw[->] (0,0) -- (2,0);\end{tikzpicture}`)
 ```
@@ -38,7 +38,7 @@ On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/pgfbox
 Load LaTeX packages with `preamble`:
 
 ```typst
-#import "@local/pgfbox:0.1.0": pgfbox
+#import "@local/pgfbox:0.1.1": pgfbox
 
 #pgfbox(
   preamble: ```latex
@@ -74,7 +74,7 @@ relative to the figure. Give linked images their file extensions (for example,
 The [complete example](examples/hydrogen.typ) uses these same files.
 
 ```typst
-#import "@local/pgfbox:0.1.0": pgfbox
+#import "@local/pgfbox:0.1.1": pgfbox
 #let pgfbox = pgfbox.with(resolve: p => path(p))
 
 #figure(
@@ -87,7 +87,7 @@ Because lifted labels are ordinary Typst text, you can restyle or replace them
 with a scoped `show` rule:
 
 ```typst
-#import "@local/pgfbox:0.1.0": pgfbox
+#import "@local/pgfbox:0.1.1": pgfbox
 
 #{
   show "peak": [$E_"max"$]
