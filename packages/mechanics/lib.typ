@@ -137,16 +137,27 @@
   )
 }
 
-/// Dotted lines from `point` to both plane axes, with a label at each foot.
+/// Dotted lines from `point` to both plane axes. Each label sits at the foot of
+/// its line, across the axis from `point`.
 #let guides(point, x: none, y: none) = {
   import cetz.draw: content, line
   let (across, up) = point
   line((across, 0), point, (0, up), stroke: (dash: "dotted", thickness: 0.7pt))
   if x != none {
-    content((across, 0), x, anchor: "north", padding: 0.12)
+    content((across, 0), x, anchor: if up < 0 { "south" } else { "north" }, padding: 0.12)
   }
   if y != none {
-    content((0, up), y, anchor: "east", padding: 0.12)
+    content((0, up), y, anchor: if across < 0 { "west" } else { "east" }, padding: 0.12)
+  }
+}
+
+/// A curved arrow around a vertical axis through `center`, for a rotation.
+#let spin(center, radius, label: none) = {
+  import cetz.draw: content, line
+  let point(t) = _add(center, (radius * calc.cos(t), 0.35 * radius * calc.sin(t)))
+  line(..trace(point, 160deg, 385deg), stroke: 0.7pt, mark: (end: "stealth", fill: black, scale: 0.6))
+  if label != none {
+    content(point(360deg), label, anchor: "west", padding: 0.15)
   }
 }
 
@@ -208,8 +219,13 @@
   }
 }
 
-/// A bob on a string. `swing` is measured from the downward vertical, positive
-/// toward +x. The group `name` has the anchors `pivot`, `bob` and `rest`, where
+/// The point `length` away from `pivot`, at `swing` from the downward vertical,
+/// positive toward +x.
+#let hanging(pivot, length, swing) = {
+  _add(pivot, (length * calc.sin(swing), -length * calc.cos(swing)))
+}
+
+/// A bob on a string, at the `swing` that `hanging` measures. The group `name` has the anchors `pivot`, `bob` and `rest`, where
 /// `rest` is the bob's position at `swing: 0deg`.
 #let pendulum(
   pivot,
@@ -221,7 +237,7 @@
   name: "pendulum",
 ) = {
   import cetz.draw: anchor, circle, group, line
-  let bob = _add(pivot, (length * calc.sin(swing), -length * calc.cos(swing)))
+  let bob = hanging(pivot, length, swing)
   let rest = _add(pivot, (0, -length))
   group(name: name, {
     anchor("pivot", pivot)
