@@ -35,6 +35,20 @@ original.
 </tr>
 <tr>
 <td align="center" valign="bottom"><a href="cosenza/01-18-rolling-hoop/figure.typ"><img src="cosenza/01-18-rolling-hoop/figure.png" width="260" alt="1.18 Hoop rolling without slipping"><br>1.18 Hoop rolling without slipping</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-19-path-through-two-points/figure.typ"><img src="cosenza/01-19-path-through-two-points/figure.png" width="260" alt="1.19 A function through two fixed points"><br>1.19 A function through two fixed points</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-20-varied-path/figure.typ"><img src="cosenza/01-20-varied-path/figure.png" width="260" alt="1.20 A varied path between the same two points"><br>1.20 A varied path between the same two points</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-22-shortest-path/figure.typ"><img src="cosenza/01-22-shortest-path/figure.png" width="260" alt="1.22 The shortest path between two points of a plane"><br>1.22 The shortest path between two points of a plane</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-23-surface-of-revolution/figure.typ"><img src="cosenza/01-23-surface-of-revolution/figure.png" width="260" alt="1.23 A surface of revolution about the y axis"><br>1.23 A surface of revolution about the y axis</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-24-brachistochrone/figure.typ"><img src="cosenza/01-24-brachistochrone/figure.png" width="260" alt="1.24 The brachistochrone problem"><br>1.24 The brachistochrone problem</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-25-cycloid/figure.typ"><img src="cosenza/01-25-cycloid/figure.png" width="260" alt="1.25 The cycloid traced by a rolling circle"><br>1.25 The cycloid traced by a rolling circle</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-28-refraction/figure.typ"><img src="cosenza/01-28-refraction/figure.png" width="260" alt="1.28 Refraction of light"><br>1.28 Refraction of light</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-29-several-functions/figure.typ"><img src="cosenza/01-29-several-functions/figure.png" width="260" alt="1.29 Two functions of x as one path in space"><br>1.29 Two functions of x as one path in space</a></td>
+</tr>
+<tr>
 <td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
 </tr>
 </table>
