@@ -29,15 +29,58 @@ def check_fit(directory):
         assert (directory / f"fit-{page}.png").read_bytes() == (directory / f"fit-{page + 1}.png").read_bytes()
 
 
+def check_tex_glyphs(directory):
+    """compare labels that only TeX can typeset, one figure per page."""
+    bodies = [
+        # a font change inside a word, against the same characters boxed one by one.
+        r"$-1.5$",
+        r"$\hbox{$-$}\hbox{$1$}\hbox{$.$}\hbox{$5$}$",
+        r"$x$",
+        r"$\mathrm{x}$",
+        # pgfplots tick labels reach the seven-point extension font.
+        r"$\scriptstyle\sum$",
+    ]
+    pages = "\n#pagebreak()\n".join(
+        '#panfig(preamble: "", "\\\\begin{pgfpicture}'
+        "\\\\pgfpathrectangle{\\\\pgfpointorigin}{\\\\pgfqpoint{40bp}{20bp}}\\\\pgfusepath{use as bounding box}"
+        + ("\\def\\body{" + body + "}").replace("\\", "\\\\")
+        + '\\\\pgftext[at={\\\\pgfqpoint{20bp}{10bp}}]{\\\\body}\\\\end{pgfpicture}")'
+        for body in bodies
+    )
+    entry = directory / "glyphs.typ"
+    entry.write_text('#import "/lib.typ": panfig\n#set page(width: 40pt, height: 20pt, margin: 0pt)\n' + pages)
+    result = run(["typst", "compile", "--root", ROOT, "--ppi", "288", entry, directory / "glyphs-{p}.png"],
+                 check=True, capture_output=True, text=True)
+    assert not result.stderr, result.stderr
+    implicit, boxed, italic, upright = ((directory / f"glyphs-{p}.png").read_bytes() for p in range(1, 5))
+
+    assert implicit == boxed, "characters after a font change are misplaced"
+    assert italic != upright, "math italic renders upright"
+
+
+def check_preamble(directory):
+    """a macro from the preamble resolves, whether it is a string or a raw block."""
+    entry = directory / "preamble.typ"
+    entry.write_text(r'''#import "/lib.typ": panfig
+#let figure = "\\begin{pgfpicture}\\pgftext{\\mark}\\end{pgfpicture}"
+#panfig(figure, preamble: "\\def\\mark{ok}")
+#panfig(figure, preamble: ```latex
+\def\mark{ok}
+```)''')
+    run(["typst", "compile", "--root", ROOT, entry, directory / "preamble.pdf"], check=True)
+
+
 def main():
     with TemporaryDirectory(dir=ROOT / "target") as work:
         directory = Path(work)
         check_fit(directory)
+        check_tex_glyphs(directory)
+        check_preamble(directory)
         entry = directory / "main.typ"
         # resolve the example's public package import to the current checkout.
         manifest = tomllib.loads((ROOT / "typst.toml").read_text())["package"]
         packages = directory / "packages"
-        package = packages / "preview" / manifest["name"] / manifest["version"]
+        package = packages / "local" / manifest["name"] / manifest["version"]
         package.parent.mkdir(parents=True)
         package.symlink_to(ROOT, target_is_directory=True)
         deps = directory / "deps.json"
@@ -58,7 +101,9 @@ def main():
         source.write_text("let x = 1")
         (directory / "img.svg").write_text('<svg width="-1pt" height="1pt"/>')
         cases = [
-            ('#panfig("input.cetz", preamble: "")', "unexpected argument: preamble"),
+            ('#panfig("img.svg", preamble: "")', "preamble applies to PGF and TikZ input only"),
+            ('#panfig("\\\\relax", preamble: [text])', "Pass preamble as a string or a raw code block"),
+            (r'#panfig("\\relax", preamble: "\\usepackage{absent}")', "absent.sty"),
             ('#panfig("input.cetz", load: (:))', "unexpected argument: load"),
             (
                 '#panfig("input.cetz", labels: (:))',
@@ -121,8 +166,8 @@ def main():
                 "unknown font family: missingpanfigfont",
             ),
             (
-                r'#panfig("\\begin{pgfpicture}\\def\\dyn{\\fontsize{12}{14}\\selectfont Hi}\\pgftext{\\dyn}\\end{pgfpicture}")',
-                "unknown font family: cmr12",
+                r'#panfig("\\begin{pgfpicture}\\def\\dyn{\\font\\f=absentfont10\\relax\\f Hi}\\pgftext{\\dyn}\\end{pgfpicture}")',
+                "unknown font family: absentfont10",
             ),
         ]
         for body, expected in warnings:
