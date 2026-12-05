@@ -10,7 +10,21 @@ original.
 <table>
 <tr>
 <td align="center" valign="bottom"><a href="cosenza/01-04-accelerating-pendulum/figure.typ"><img src="cosenza/01-04-accelerating-pendulum/figure.png" width="260" alt="1.4 Pendulum in an accelerating frame"><br>1.4 Pendulum in an accelerating frame</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-05-harmonic-oscillator/figure.typ"><img src="cosenza/01-05-harmonic-oscillator/figure.png" width="260" alt="1.5 Simple harmonic oscillator"><br>1.5 Simple harmonic oscillator</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-06-viscous-medium/figure.typ"><img src="cosenza/01-06-viscous-medium/figure.png" width="260" alt="1.6 Particle in a viscous medium"><br>1.6 Particle in a viscous medium</a></td>
+</tr>
+<tr>
 <td align="center" valign="bottom"><a href="cosenza/01-07-rocket/figure.typ"><img src="cosenza/01-07-rocket/figure.png" width="260" alt="1.7 Rocket in vertical motion"><br>1.7 Rocket in vertical motion</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-13-simple-pendulum/figure.typ"><img src="cosenza/01-13-simple-pendulum/figure.png" width="260" alt="1.13 Simple pendulum"><br>1.13 Simple pendulum</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-14-double-pendulum/figure.typ"><img src="cosenza/01-14-double-pendulum/figure.png" width="260" alt="1.14 Double pendulum"><br>1.14 Double pendulum</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-15-particle-in-cone/figure.typ"><img src="cosenza/01-15-particle-in-cone/figure.png" width="260" alt="1.15 Particle inside a vertical cone"><br>1.15 Particle inside a vertical cone</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-16-rotating-hoop/figure.typ"><img src="cosenza/01-16-rotating-hoop/figure.png" width="260" alt="1.16 Particle on a rotating hoop"><br>1.16 Particle on a rotating hoop</a></td>
+<td align="center" valign="bottom"><a href="cosenza/01-17-atwood-machine/figure.typ"><img src="cosenza/01-17-atwood-machine/figure.png" width="260" alt="1.17 Simple pulley (Atwood machine)"><br>1.17 Simple pulley (Atwood machine)</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/01-18-rolling-hoop/figure.typ"><img src="cosenza/01-18-rolling-hoop/figure.png" width="260" alt="1.18 Hoop rolling without slipping"><br>1.18 Hoop rolling without slipping</a></td>
 <td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
 </tr>
 </table>
