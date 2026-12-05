@@ -81,4 +81,7 @@ original.
 <td align="center" valign="bottom"><a href="latex/quantum-identities"><img src="latex/quantum-identities/figure.png" width="260" alt="Quantum identities"><br>Quantum identities</a></td>
 <td align="center" valign="bottom"><a href="latex/rlc-circuit"><img src="latex/rlc-circuit/figure.png" width="260" alt="RLC circuit"><br>RLC circuit</a></td>
 </tr>
+<tr>
+<td align="center" valign="bottom"><a href="latex/siunitx"><img src="latex/siunitx/figure.png" width="260" alt="siunitx quantities"><br>siunitx quantities</a></td>
+</tr>
 </table>

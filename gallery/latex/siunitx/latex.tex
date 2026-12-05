@@ -1,0 +1,17 @@
+\documentclass[preview, border=4mm]{standalone}
+\usepackage{siunitx}
+\begin{document}
+\begin{tabular}{l}
+  \num{12345.67890} \\
+  \num{1.234(5)e-3} \\
+  \qty[uncertainty-mode=separate]{1.2(1)e3}{\metre} \\
+  \qty{9.81}{\metre\per\second\squared} \\
+  \qty{6.674e-11}{\newton\metre\squared\per\kilogram\squared} \\
+  \qty[per-mode=symbol]{299792458}{\metre\per\second} \\
+  \unit[per-mode=fraction]{\joule\per\mole\per\kelvin} \\
+  \qty{90}{\degree}, \qty{25}{\degreeCelsius}, \qty{5}{\percent} \\
+  \qtyrange{1}{5}{\metre} \\
+  \qtylist{1;2;3}{\kilo\gram} \\
+  \qtyproduct[product-units=bracket]{2 x 3}{\metre} \\
+\end{tabular}
+\end{document}
