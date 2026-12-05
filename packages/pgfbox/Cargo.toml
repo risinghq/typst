@@ -18,9 +18,9 @@ description = "Import PGF, TikZ and SVG figures as Typst content"
 crate-type = ["cdylib"]
 
 [dependencies]
-base64 = "0.22"
+base64 = "0.23.1"
 pgfbox-image = { path = "image" }
-kurbo = "0.11.3"
+kurbo = "0.13.1"
 # keep the converter and the Typst scope in lib.typ on the same release.
 mitex = { git = "https://github.com/mitex-rs/mitex", tag = "0.2.7" }
 mitex-lexer = { git = "https://github.com/mitex-rs/mitex", tag = "0.2.7" }
@@ -29,8 +29,8 @@ mitex-spec-gen = { git = "https://github.com/mitex-rs/mitex", tag = "0.2.7", fea
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 typwire.workspace = true
-svgtypes = "0.15"
-roxmltree = "0.20"
+svgtypes = "0.16.2"
+roxmltree = "0.21.2"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-minimal-protocol = "0.2.1"
