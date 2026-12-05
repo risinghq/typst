@@ -1,6 +1,7 @@
 // Opaque surfaces for an orthographic camera.
 
 #import "@preview/cetz:0.5.3"
+#import "space.typ": dot
 
 /// The unit vector from the origin toward the eye of the camera that
 /// `mechanics.projection` builds from the same angles.
@@ -9,8 +10,6 @@
   calc.cos(elevation) * calc.sin(azimuth),
   calc.sin(elevation),
 )
-
-#let _dot(a, b) = a.zip(b).map(((p, q)) => p * q).sum()
 
 /// The surface `point(u, v)` as a mesh with cell boundaries at `us` and `vs`.
 /// `view` maps a point in space to the page and `eye` is its `toward`. Cells are
@@ -30,7 +29,7 @@
           + along.rev().map(k => point(between(u, k), v.first()))
       )
       let middle = point(between(u, fine / 2), between(v, fine / 2))
-      cells.push((depth: _dot(middle, eye), rim: rim.map(view)))
+      cells.push((depth: dot(middle, eye), rim: rim.map(view)))
     }
   }
   // each cell strokes its whole rim, or a neighbour's fill thins the shared edge.

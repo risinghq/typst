@@ -1,20 +1,9 @@
 // Parallel transport around an octant of a sphere
 #import "@preview/cetz:0.5.3"
 #import "../../../packages/mechanics/lib.typ": dashed, projection, trace, vector
+#import "../../lib/space.typ": about, add, cross, dot, times
 
 #set page(width: auto, height: auto, margin: 4mm)
-
-#let add(a, b) = a.zip(b).map(((p, q)) => p + q)
-#let times(s, a) = a.map(c => s * c)
-#let dot(a, b) = a.zip(b).map(((p, q)) => p * q).sum()
-#let cross((a, b, c), (d, e, f)) = (b * f - c * e, c * d - a * f, a * e - b * d)
-
-// Parallel transport along a great circle rotates a vector with the point, about
-// the normal of the circle.
-#let about(v, axis, angle) = add(
-  add(times(calc.cos(angle), v), times(calc.sin(angle), cross(axis, v))),
-  times(dot(axis, v) * (1 - calc.cos(angle)), axis),
-)
 
 #cetz.canvas(length: 3cm, {
   import cetz.draw: *
@@ -22,6 +11,8 @@
   let view = projection(45deg, 28deg)
   let corners = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
   let samples = 3
+  // parallel transport along a great circle rotates a vector with the point,
+  // about the normal of the circle.
   let sides = range(3).map(i => {
     let (from, to) = (corners.at(i), corners.at(calc.rem(i + 1, 3)))
     let normal = cross(from, to)
