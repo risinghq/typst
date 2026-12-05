@@ -27,12 +27,17 @@ description = "Run the tests, which compile figures and drive the command line"
 run = "uv run pytest"
 
 [tasks.check]
-description = "Lint, typecheck, test, lint the gallery and build pgfbox"
-depends = ["lint", "typecheck", "test", "figures", "pgfbox"]
+description = "Lint, typecheck, test, lint the gallery and build the packages"
+depends = ["lint", "typecheck", "test", "figures", "mechanics", "pgfbox"]
 
 [tasks.figures]
 description = "Lint every gallery figure"
-run = "uv run figlint gallery/*/figure.typ"
+run = "uv run figlint --root . gallery/*/figure.typ"
+
+[tasks.mechanics]
+description = "Package mechanics and compile its example from the archive"
+dir = "packages/mechanics"
+run = "make check"
 
 [tasks.pgfbox]
 description = "Build the pgfbox WebAssembly, package it and run its tests"

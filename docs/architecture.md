@@ -2,6 +2,7 @@
 
 | Directory | Holds |
 | --- | --- |
+| [`packages/mechanics/`](../packages/mechanics) | The Typst package of CeTZ shapes for mechanics figures. |
 | [`packages/pgfbox/`](../packages/pgfbox) | The Typst package that imports PGF, TikZ and SVG, written in Rust. |
 | [`tools/figlint/`](../tools/figlint) | The figure linter, a Python package. |
 | [`gallery/`](../gallery) | Figures in Typst and LaTeX. |
