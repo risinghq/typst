@@ -2,7 +2,8 @@
 
 Typst tooling for people who come from LaTeX: physics and TikZ figures redone in
 Typst, [`pgfbox`](packages/pgfbox), a package that imports TikZ and PGF figures,
-[`mechanics`](packages/mechanics), shapes for classical mechanics figures, and
+[`mechanics`](packages/mechanics), shapes for classical mechanics figures,
+[`siunit`](packages/siunit), numbers and units from siunitx input, and
 `figlint`, a linter that finds labels a figure draws over, stacks, hides or
 clips.
 
@@ -36,6 +37,8 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
   with native labels. Its README has its own install command.
 - [`mechanics`](packages/mechanics) draws ground, carts, pendulums, rockets and
   vectors on a CeTZ canvas. Its README has its own install command.
+- [`siunit`](packages/siunit) prints numbers and units from siunitx commands'
+  input. Its README has its own install command.
 - A [gallery](gallery/README.md) shows textbook figures redrawn in Typst, and
   LaTeX originals next to Typst versions.
 

@@ -14,6 +14,7 @@ mise run check
 | `mise run check` | Lint, typecheck, test, lint the gallery and build the packages. |
 | `mise run mechanics` | Package [`mechanics`](../packages/mechanics) and compile its example from the archive. |
 | `mise run pgfbox` | Build, package and test [`pgfbox`](../packages/pgfbox). |
+| `mise run siunit` | Package [`siunit`](../packages/siunit) and compile its example from the archive. |
 | `mise run fix` | Apply safe lint fixes and format. |
 | `mise run render` | Rebuild the gallery images and [index](../gallery/README.md) after a change to a figure. |
 
@@ -32,7 +33,12 @@ Open a pull request against `master`.
 A fix to pgfbox rendering, parsing or round trips comes with a test through its
 public Typst interface in [`tests/`](../packages/pgfbox/tests).
 
+A change to what siunit prints comes with a case in
+[`test_siunit.py`](../packages/siunit/tests/test_siunit.py): a call and the
+hand-written math it must match.
+
 A pushed tag `figlint-VERSION`, with the version in
 [`pyproject.toml`](../tools/figlint/pyproject.toml), publishes the wheel as a
-GitHub release. A pushed tag `mechanics-VERSION` or `pgfbox-VERSION`, with the
-version in that package's `typst.toml`, publishes its archive.
+GitHub release. A pushed tag `mechanics-VERSION`, `pgfbox-VERSION` or
+`siunit-VERSION`, with the version in that package's `typst.toml`, publishes its
+archive.

@@ -28,7 +28,7 @@ run = "uv run pytest"
 
 [tasks.check]
 description = "Lint, typecheck, test, lint the gallery and build the packages"
-depends = ["lint", "typecheck", "test", "figures", "index", "mechanics", "pgfbox"]
+depends = ["lint", "typecheck", "test", "figures", "index", "mechanics", "pgfbox", "siunit"]
 
 [tasks.figures]
 description = "Lint every gallery figure"
@@ -47,6 +47,11 @@ run = "make check"
 description = "Build the pgfbox WebAssembly, package it and run its tests"
 dir = "packages/pgfbox"
 run = "make package check"
+
+[tasks.siunit]
+description = "Package siunit and compile its example from the archive"
+dir = "packages/siunit"
+run = "make check"
 
 [tasks.render]
 description = "Rebuild every gallery image and the gallery index"

@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [master]
-    tags: ['figlint-*', 'mechanics-*', 'pgfbox-*']
+    tags: ['figlint-*', 'mechanics-*', 'pgfbox-*', 'siunit-*']
 
 permissions:
   contents: read
@@ -45,6 +45,11 @@ jobs:
           name: mechanics
           path: packages/mechanics/target/package.tar.gz
           if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: siunit
+          path: packages/siunit/target/package.tar.gz
+          if-no-files-found: error
 
   release-figlint:
     if: startsWith(github.ref, 'refs/tags/figlint-')
@@ -69,7 +74,7 @@ jobs:
           gh release create "$TAG" dist/*.whl --verify-tag --title "figlint $version" --generate-notes
 
   release-package:
-    if: startsWith(github.ref, 'refs/tags/mechanics-') || startsWith(github.ref, 'refs/tags/pgfbox-')
+    if: startsWith(github.ref, 'refs/tags/mechanics-') || startsWith(github.ref, 'refs/tags/pgfbox-') || startsWith(github.ref, 'refs/tags/siunit-')
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 15

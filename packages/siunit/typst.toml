@@ -1,0 +1,9 @@
+[package]
+name = "siunit"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["RisingHQ"]
+license = "MIT"
+description = "Numbers and units written the way siunitx reads them: num, unit, qty, ranges, lists and products."
+repository = "https://github.com/risinghq/typst"
+compiler = "0.15.0"

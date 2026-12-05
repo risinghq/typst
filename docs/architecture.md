@@ -4,12 +4,27 @@
 | --- | --- |
 | [`packages/mechanics/`](../packages/mechanics) | The Typst package of CeTZ shapes for mechanics figures. |
 | [`packages/pgfbox/`](../packages/pgfbox) | The Typst package that imports PGF, TikZ and SVG, written in Rust. |
+| [`packages/siunit/`](../packages/siunit) | The Typst package that prints numbers and units from siunitx input. |
 | [`tools/figlint/`](../tools/figlint) | The figure linter, a Python package. |
 | [`gallery/`](../gallery) | Figures in Typst and LaTeX. |
 | [`scripts/`](../scripts) | Repository scripts. |
 
 The root [`pyproject.toml`](../pyproject.toml) is a uv workspace. It holds the
 development dependencies and the lint, type and test settings.
+
+## siunit
+
+One call of `qty("9.8", "m/s^2")`:
+
+1. [`lib.typ`](../packages/siunit/lib.typ) holds the public functions and reads
+   the settings in force from
+   [`settings.typ`](../packages/siunit/src/settings.typ).
+2. [`number.typ`](../packages/siunit/src/number.typ) parses the number into its
+   parts. [`unit.typ`](../packages/siunit/src/unit.typ) parses the unit into
+   factors, with the names in [`tables.typ`](../packages/siunit/src/tables.typ).
+3. [`format.typ`](../packages/siunit/src/format.typ) builds the math content.
+   [`locale.typ`](../packages/siunit/src/locale.typ) holds what follows the text
+   language.
 
 ## figlint
 
