@@ -19,7 +19,6 @@
   let rolled = 3.5
   let contact = at(rolled, 0)
   let center = at(rolled, radius)
-  let dotted = (dash: "dotted", thickness: 0.7pt)
 
   line((at(length, 0).at(0), 0), bottom)
   line(at(length, 0), bottom)

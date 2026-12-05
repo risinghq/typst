@@ -17,7 +17,6 @@
   let r = z * calc.tan(half-angle)
   let mass = (r * ux, r * uy, z)
   let foot = (r * ux, r * uy, 0)
-  let dashed = (dash: "dashed", thickness: 0.6pt)
 
   axes(view, (4.4, 3.8, 4.4))
   let rim = top * calc.tan(half-angle)

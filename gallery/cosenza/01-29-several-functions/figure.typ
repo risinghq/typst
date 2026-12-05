@@ -23,7 +23,6 @@
   let in-space(p) = p
   let on-floor((x, y, z)) = (x, y, 0)
   let on-wall((x, y, z)) = (x, 0, z)
-  let dotted = (dash: "dotted", thickness: 0.7pt)
 
   axes(view, (3.9, 6.4, 4.8), labels: ($x$, $y_2$, $y_1$))
   for (project, true-stroke) in ((in-space, 1.5pt), (on-floor, 0.7pt), (on-wall, 0.7pt)) {

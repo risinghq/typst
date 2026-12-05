@@ -1,5 +1,5 @@
 #import "@preview/cetz:0.5.3"
-#import "@local/mechanics:0.1.0": block-arrow, cart, ground, pendulum
+#import "@local/mechanics:0.2.0": block-arrow, cart, ground, pendulum
 
 #set page(width: auto, height: auto, margin: 4mm)
 

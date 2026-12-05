@@ -14,7 +14,6 @@
   let particle = (radius * 0.85 * calc.cos(azimuth), radius * 0.85 * calc.sin(azimuth), height * 0.85)
   let foot = (particle.at(0), particle.at(1), 0)
   let top = (0, 0, height)
-  let dashed = (dash: "dashed", thickness: 0.6pt)
   let origin = view((0, 0, 0))
 
   vector(view((0, -2.3, 0)), view((0, 3.2, 0)), label: $Y$, anchor: "south")

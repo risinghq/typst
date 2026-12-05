@@ -15,7 +15,7 @@
   plane-axes((-0.5, 5.4), (-4, 0.9))
   guides(first, x: $x_1$, y: $y_1$)
   guides(second, x: $x_2$, y: $y_2$)
-  line(first, below, stroke: (dash: "dotted", thickness: 0.7pt))
+  line(first, below, stroke: dotted)
   line(origin, first, second)
   cetz.angle.angle(origin, (0, -1), first, radius: 0.9, label: $theta_1$, label-radius: 70%)
   cetz.angle.angle(first, below, second, radius: 0.9, label: $theta_2$, label-radius: 65%)

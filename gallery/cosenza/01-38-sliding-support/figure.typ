@@ -10,7 +10,6 @@
   let support = (2.4, 0)
   let bob = hanging(support, 3, 40deg)
   let (x2, y2) = bob
-  let dashed = (dash: "dashed", thickness: 0.6pt)
   let low = y2 - 0.7
 
   plane-axes((-0.5, 5.6), (-3.4, 1))

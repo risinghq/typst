@@ -15,7 +15,6 @@
   let phi-angle = calc.atan2(x, y)
   let particle-at = view((x, y, z))
   let foot = view((x, y, 0))
-  let dashed = (dash: "dashed", thickness: 0.6pt)
 
   axes(view, (3.6, 3.8, 3.8))
   line(view((x, 0, 0)), foot, view((0, y, 0)), stroke: dashed)

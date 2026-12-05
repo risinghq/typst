@@ -55,14 +55,7 @@
     radius: 0.55,
   )
   content((hub.at(0), hub.at(1) - 0.8), $d phi$)
-  arc(
-    (hub.at(0) + 1.25 * calc.cos(120deg), hub.at(1) + 1.25 * calc.sin(120deg)),
-    start: 120deg,
-    stop: 60deg,
-    radius: 1.25,
-    mark: (end: "stealth", fill: black, scale: 0.7),
-  )
-  content((hub.at(0), hub.at(1) + 1.45), $d s$)
+  turn(hub, 1.25, 120deg, 60deg, label: $d s$, gap: 0.2)
   content((hub.at(0) - 0.65, hub.at(1) - 0.7), $R$, anchor: "east")
   content((face.at(0), face.at(1) - big - 0.1), $P$, anchor: "north")
 })

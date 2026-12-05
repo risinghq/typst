@@ -33,7 +33,7 @@
 
   plane-axes((-4.1, 4.2), (0, 5.4), labels: ($X$, $Y$))
   for (radius, height, label) in ((x1, low, $x_1$), (x2, high, $x_2$)) {
-    line((radius, height), (radius, 0), stroke: (dash: "dashed", thickness: 0.6pt))
+    line((radius, height), (radius, 0), stroke: dashed)
     content((radius, 0), label, anchor: "north", padding: 0.12)
   }
   line((0, mid), (x, mid), mark: (end: "stealth", fill: black, scale: 0.6))

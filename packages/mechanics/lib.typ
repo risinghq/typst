@@ -5,6 +5,28 @@
 
 #let _add((x, y), (dx, dy)) = (x + dx, y + dy)
 
+/// The strokes of construction lines: `line(a, b, stroke: dashed)`.
+#let dashed = (dash: "dashed", thickness: 0.6pt)
+#let dotted = (dash: "dotted", thickness: 0.7pt)
+
+/// An arrowed arc about `center` from the angle `from` to the angle `to`, for a
+/// rotation in the plane. The label sits `gap` outside the fraction `at` of the
+/// arc.
+#let turn(center, radius, from, to, label: none, at: 50%, gap: 0.3) = {
+  import cetz.draw: arc, content
+  arc(
+    center,
+    radius: radius,
+    start: from,
+    stop: to,
+    anchor: "origin",
+    mark: (end: "stealth", fill: black, scale: 0.7),
+  )
+  if label != none {
+    content((rel: (from + (to - from) * (at / 100%), radius + gap), to: center), label)
+  }
+}
+
 /// An arrow from `from` to `to`. `label` sits at the fraction `at` of the way,
 /// and `anchor` names the side of the label that faces that point.
 #let vector(from, to, label: none, at: 100%, anchor: "west", padding: 0.1) = {
@@ -142,7 +164,7 @@
 #let guides(point, x: none, y: none) = {
   import cetz.draw: content, line
   let (across, up) = point
-  line((across, 0), point, (0, up), stroke: (dash: "dotted", thickness: 0.7pt))
+  line((across, 0), point, (0, up), stroke: dotted)
   if x != none {
     content((across, 0), x, anchor: if up < 0 { "south" } else { "north" }, padding: 0.12)
   }
@@ -245,9 +267,9 @@
     anchor("rest", rest)
     if reference {
       // Short enough that the ghost bob still reads as a circle.
-      let dashed = (dash: (1.4pt, 1pt), thickness: 0.6pt)
-      line(pivot, _add(rest, (0, radius)), stroke: dashed)
-      circle(rest, radius: radius, stroke: dashed)
+      let ghost = (dash: (1.4pt, 1pt), thickness: 0.6pt)
+      line(pivot, _add(rest, (0, radius)), stroke: ghost)
+      circle(rest, radius: radius, stroke: ghost)
     }
     line(pivot, bob)
     circle(bob, radius: radius, fill: luma(130))

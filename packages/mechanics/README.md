@@ -9,19 +9,19 @@ camera for 3D sketches. Requires Typst 0.15 or later.
 The package installs into Typst's `@local` namespace. On Linux:
 
 ```sh
-dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/mechanics/0.1.0"
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/mechanics/0.2.0"
 mkdir -p "$dir"
-curl -sSfL https://github.com/risinghq/typst/releases/download/mechanics-0.1.0/package.tar.gz |
+curl -sSfL https://github.com/risinghq/typst/releases/download/mechanics-0.2.0/package.tar.gz |
   tar -xz -C "$dir" --strip-components=1
 ```
 
-On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/mechanics/0.1.0"`.
+On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/mechanics/0.2.0"`.
 
 ## Example
 
 ```typst
 #import "@preview/cetz:0.5.3"
-#import "@local/mechanics:0.1.0": block-arrow, cart, ground, pendulum
+#import "@local/mechanics:0.2.0": block-arrow, cart, ground, pendulum
 
 #cetz.canvas({
   ground((-1, -1), 6)
@@ -56,6 +56,12 @@ these.
 | `guides(point)` | Dotted lines from a point to both axes, with labels `x` and `y`. | |
 | `callout(from, to, label)` | A label with a short arrow to what it names. | |
 | `spin(center, radius)` | A curved arrow around a vertical axis. | |
+| `turn(center, radius, from, to)` | An arrowed arc between two angles, with an optional `label`. | |
+
+`dashed` and `dotted` are the strokes of construction lines, as in
+`line(a, b, stroke: dashed)`.
+[Figure 1.40](../../gallery/cosenza/01-40-rotating-support/figure.typ) uses
+`dashed` and `turn`.
 
 `trace(point, from, to)` samples a function into points, for
 `line(..trace(...))`.

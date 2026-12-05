@@ -12,7 +12,6 @@
   let point = view((x, y, z))
   let foot = view((x, y, 0))
   let origin = view((0, 0, 0))
-  let dotted = (dash: "dotted", thickness: 0.7pt)
 
   axes(view, (4, 4.3, 4.6))
   line(view((0, 0, z)), point, foot, origin, stroke: dotted)
