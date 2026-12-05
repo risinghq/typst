@@ -29,5 +29,5 @@ on its own, so `rules.py` can compare the pixels two runs of text paint.
 
 [`test_cli.py`](../tools/figlint/tests/test_cli.py) compiles small Typst figures
 and runs the command on them.
-[`render_gallery.py`](../scripts/render_gallery.py) rebuilds the
-[gallery](gallery.md) images.
+[`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
+and generates [`gallery/README.md`](../gallery/README.md).

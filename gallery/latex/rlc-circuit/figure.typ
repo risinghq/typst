@@ -1,3 +1,4 @@
+// RLC circuit
 #import "@preview/cetz:0.5.2"
 #import "@preview/zap:0.6.0"
 

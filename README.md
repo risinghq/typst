@@ -36,7 +36,8 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
   with native labels. Its README has its own install command.
 - [`mechanics`](packages/mechanics) draws ground, carts, pendulums, rockets and
   vectors on a CeTZ canvas. Its README has its own install command.
-- A [gallery](docs/gallery.md) shows LaTeX originals next to Typst versions.
+- A [gallery](gallery/README.md) shows textbook figures redrawn in Typst, and
+  LaTeX originals next to Typst versions.
 
 ## Links
 

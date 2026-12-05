@@ -1,5 +1,6 @@
+// 1.7 Rocket in vertical motion
 #import "@preview/cetz:0.5.3"
-#import "../../packages/mechanics/lib.typ": *
+#import "../../../packages/mechanics/lib.typ": *
 
 #set page(width: auto, height: auto, margin: 4mm)
 

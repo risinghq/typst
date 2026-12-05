@@ -49,5 +49,5 @@ these.
 
 Anchors belong to the group that `name` sets, such as `"pendulum.bob"`.
 [`lib.typ`](lib.typ) documents each argument. The
-[gallery](https://github.com/risinghq/typst/blob/master/docs/gallery.md) shows
-whole figures.
+[gallery](https://github.com/risinghq/typst/tree/master/gallery) shows whole
+figures.

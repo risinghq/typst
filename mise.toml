@@ -28,11 +28,15 @@ run = "uv run pytest"
 
 [tasks.check]
 description = "Lint, typecheck, test, lint the gallery and build the packages"
-depends = ["lint", "typecheck", "test", "figures", "mechanics", "pgfbox"]
+depends = ["lint", "typecheck", "test", "figures", "index", "mechanics", "pgfbox"]
 
 [tasks.figures]
 description = "Lint every gallery figure"
-run = "uv run figlint --root . gallery/*/figure.typ"
+run = "uv run figlint --root . gallery/*/*/figure.typ"
+
+[tasks.index]
+description = "Check that the gallery index lists every figure"
+run = "uv run python scripts/render_gallery.py --check"
 
 [tasks.mechanics]
 description = "Package mechanics and compile its example from the archive"
@@ -45,5 +49,5 @@ dir = "packages/pgfbox"
 run = "make package check"
 
 [tasks.render]
-description = "Rebuild both images of every gallery figure"
+description = "Rebuild every gallery image and the gallery index"
 run = "uv run python scripts/render_gallery.py"

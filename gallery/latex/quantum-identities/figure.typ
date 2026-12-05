@@ -1,3 +1,4 @@
+// Quantum identities
 #import "@preview/physica:0.9.8": *
 
 #set page(width: 11cm, height: auto, margin: 4mm)
