@@ -20,6 +20,7 @@ THUMBNAIL_WIDTH = 260
 # Section order and heading for each directory under `gallery/`.
 GROUPS = {
     "cosenza": "After M. Cosenza, *Mecánica Clásica*",
+    "relativity": "General relativity",
     "latex": "LaTeX figures redone",
 }
 

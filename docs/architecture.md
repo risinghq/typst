@@ -60,7 +60,10 @@ molecule, [`conic.typ`](../gallery/lib/conic.typ) for conic and precessing
 orbits, [`potential.typ`](../gallery/lib/potential.typ) for effective potential
 plots, [`runge-lenz.typ`](../gallery/lib/runge-lenz.typ) for the Runge-Lenz
 vector, [`body.typ`](../gallery/lib/body.typ) for rigid bodies and their axes,
-[`euler.typ`](../gallery/lib/euler.typ) for Euler angles in an oblique view, and
-[`top.typ`](../gallery/lib/top.typ) for the equations of a heavy top.
+[`euler.typ`](../gallery/lib/euler.typ) for Euler angles in an oblique view,
+[`top.typ`](../gallery/lib/top.typ) for the equations of a heavy top,
+[`surface.typ`](../gallery/lib/surface.typ) for opaque surfaces, and
+[`schwarzschild.typ`](../gallery/lib/schwarzschild.typ) for Kruskal and Penrose
+coordinates.
 [`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
 and generates [`gallery/README.md`](../gallery/README.md).

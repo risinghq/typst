@@ -264,6 +264,25 @@ original.
 </tr>
 </table>
 
+## General relativity
+
+<table>
+<tr>
+<td align="center" valign="bottom"><a href="relativity/01-flamm-paraboloid/figure.typ"><img src="relativity/01-flamm-paraboloid/figure.png" width="260" alt="Flamm&#x27;s paraboloid, the equatorial space of a Schwarzschild black hole"><br>Flamm&#x27;s paraboloid, the equatorial space of a Schwarzschild black hole</a></td>
+<td align="center" valign="bottom"><a href="relativity/02-parallel-transport/figure.typ"><img src="relativity/02-parallel-transport/figure.png" width="260" alt="Parallel transport around an octant of a sphere"><br>Parallel transport around an octant of a sphere</a></td>
+<td align="center" valign="bottom"><a href="relativity/03-light-cones/figure.typ"><img src="relativity/03-light-cones/figure.png" width="260" alt="Light cones tipping over at the horizon, in ingoing Eddington-Finkelstein coordinates"><br>Light cones tipping over at the horizon, in ingoing Eddington-Finkelstein coordinates</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="relativity/04-kruskal/figure.typ"><img src="relativity/04-kruskal/figure.png" width="260" alt="The Kruskal diagram of the Schwarzschild solution"><br>The Kruskal diagram of the Schwarzschild solution</a></td>
+<td align="center" valign="bottom"><a href="relativity/05-penrose/figure.typ"><img src="relativity/05-penrose/figure.png" width="260" alt="The Penrose diagram of the extended Schwarzschild solution"><br>The Penrose diagram of the extended Schwarzschild solution</a></td>
+<td align="center" valign="bottom"><a href="relativity/06-gravitational-wave/figure.typ"><img src="relativity/06-gravitational-wave/figure.png" width="260" alt="A ring of free particles as a gravitational wave passes"><br>A ring of free particles as a gravitational wave passes</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="relativity/07-precessing-orbit/figure.typ"><img src="relativity/07-precessing-orbit/figure.png" width="260" alt="A bound orbit around a Schwarzschild black hole"><br>A bound orbit around a Schwarzschild black hole</a></td>
+<td align="center" valign="bottom"><a href="relativity/08-light-bending/figure.typ"><img src="relativity/08-light-bending/figure.png" width="260" alt="Light rays passing a Schwarzschild black hole"><br>Light rays passing a Schwarzschild black hole</a></td>
+</tr>
+</table>
+
 ## LaTeX figures redone
 
 <table>

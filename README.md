@@ -39,8 +39,9 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
   vectors on a CeTZ canvas. Its README has its own install command.
 - [`siunit`](packages/siunit) prints numbers and units from siunitx commands'
   input. Its README has its own install command.
-- A [gallery](gallery/README.md) shows textbook figures redrawn in Typst, and
-  LaTeX originals next to Typst versions.
+- A [gallery](gallery/README.md) shows textbook figures redrawn in Typst,
+  general relativity figures drawn from their equations, and LaTeX originals
+  next to Typst versions.
 
 ## Links
 
