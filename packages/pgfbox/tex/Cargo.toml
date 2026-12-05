@@ -12,7 +12,7 @@ doctest = false
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 dvi = "0.2.2"
 pgfbox-image = { path = "../image" }
-roxmltree = "0.20"
+roxmltree = "0.21"
 serde = { version = "1", features = ["derive"] }
 base64 = "0.22"
 flate2 = "1"

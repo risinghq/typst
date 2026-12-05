@@ -6,4 +6,4 @@ license = "MIT"
 
 [dependencies]
 imagesize = "0.13"
-roxmltree = "0.20"
+roxmltree = "0.21"
