@@ -1,11 +1,11 @@
 # Gallery
 
-Each directory in [`gallery/`](../gallery) holds a LaTeX source, a Typst source
-and the image of each.
+Each directory in [`gallery/`](../gallery) holds a Typst source and its image.
+A figure with a LaTeX original also holds that source and its image.
 
 ```sh
 mise run figures   # lint every Typst figure
-mise run render    # rebuild the images from both sources
+mise run render    # rebuild the images
 ```
 
 ## Inclined plane
@@ -54,6 +54,21 @@ and CeTZ.
 - Hidden surfaces come from paint order: the tilted disc's lower half, the
   horizontal disc, then the upper half. The three angles are the constants at the
   top of each source.
+
+## Pendulum in an accelerating frame
+
+Redrawn with [`mechanics`](../packages/mechanics) after figure 1.4 of
+M. Cosenza, *Mecánica Clásica*.
+[Typst](../gallery/accelerating-pendulum/figure.typ).
+
+![a pendulum inside an accelerating cart](../gallery/accelerating-pendulum/figure.png)
+
+## Rocket
+
+Redrawn with [`mechanics`](../packages/mechanics) after figure 1.7 of the same
+book. [Typst](../gallery/rocket/figure.typ).
+
+![a rocket at two instants, expelling propellant](../gallery/rocket/figure.png)
 
 ## Quantum identities
 

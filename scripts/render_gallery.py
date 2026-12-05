@@ -15,12 +15,14 @@ POINTS_PER_INCH = 72
 def main() -> None:
     for figure in sorted(GALLERY.iterdir()):
         _render_typst(figure)
-        _render_latex(figure)
+        if (figure / "latex.tex").exists():
+            _render_latex(figure)
 
 
 def _render_typst(figure: Path) -> None:
-    command = ["typst", "compile", "--ppi", str(PPI), "figure.typ", "figure.png"]
-    subprocess.run(command, cwd=figure, check=True)
+    # Figures import packages from this checkout, so the root is the repository.
+    command = ["typst", "compile", "--root", str(GALLERY.parent), "--ppi", str(PPI)]
+    subprocess.run([*command, "figure.typ", "figure.png"], cwd=figure, check=True)
 
 
 def _render_latex(figure: Path) -> None:
