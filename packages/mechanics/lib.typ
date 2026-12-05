@@ -80,6 +80,34 @@
     + calc.cos(elevation) * z,
 )
 
+/// The textbook's slanted view: y to the right, z up, and x down and to the
+/// left at `angle` below the horizontal, shortened by `depth`.
+#let oblique(angle: 45deg, depth: 0.7) = ((x, y, z)) => (
+  y - depth * calc.cos(angle) * x,
+  z - depth * calc.sin(angle) * x,
+)
+
+/// The three axes of a `view` from the origin, each as long as its entry in
+/// `lengths`.
+#let axes(view, lengths, labels: ($x$, $y$, $z$)) = {
+  let ends = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    .zip(lengths)
+    .map(((unit, length)) => view(unit.map(c => c * length)))
+  for (end, label, side) in ends.zip(labels, ("north-east", "west", "south")) {
+    vector(view((0, 0, 0)), end, label: label, anchor: side)
+  }
+}
+
+/// A point mass: a dot with an optional label beside it. `anchor` names the
+/// side of the label that faces the dot.
+#let particle(center, label: none, anchor: "west", radius: 0.08, fill: black) = {
+  import cetz.draw: circle, content
+  circle(center, radius: radius, fill: fill)
+  if label != none {
+    content(center, label, anchor: anchor, padding: radius + 0.08)
+  }
+}
+
 /// Page points along an ellipse in space, `center + u cos t + v sin t` for `t`
 /// from `from` to `to`. Pass them to `line` as `..orbit(...)`.
 #let orbit(view, center, u, v, from: 0deg, to: 360deg, samples: 72) = {
