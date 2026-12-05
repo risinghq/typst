@@ -1,0 +1,53 @@
+# mechanics
+
+[CeTZ](https://github.com/cetz-package/cetz) shapes for classical mechanics
+figures: ground, carts, pendulums, rockets and vectors. Requires Typst 0.15 or
+later.
+
+## Install
+
+The package installs into Typst's `@local` namespace. On Linux:
+
+```sh
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local/mechanics/0.1.0"
+mkdir -p "$dir"
+curl -sSfL https://github.com/risinghq/typst/releases/download/mechanics-0.1.0/package.tar.gz |
+  tar -xz -C "$dir" --strip-components=1
+```
+
+On macOS use `dir="$HOME/Library/Application Support/typst/packages/local/mechanics/0.1.0"`.
+
+## Example
+
+```typst
+#import "@preview/cetz:0.5.3"
+#import "@local/mechanics:0.1.0": block-arrow, cart, ground, pendulum
+
+#cetz.canvas({
+  ground((-1, -1), 6)
+  cart((0, 0), (4, 2.4), wheels: (0.9, 3.1))
+  block-arrow((3.7, 1.2), (5.2, 1.2))
+  pendulum((2.4, 2.4), 1.5, -30deg, label: $theta$)
+})
+```
+
+Import names one by one. `#import "@preview/cetz:0.5.3"` plus
+`import cetz.draw: *` inside the canvas gives the plain CeTZ calls next to
+these.
+
+## Shapes
+
+| Function | Draws | Anchors |
+| --- | --- | --- |
+| `vector(from, to)` | An arrow with an optional `label` at the fraction `at`. | |
+| `block-arrow(from, to)` | A wide filled arrow. | |
+| `ground(from, length)` | A floor with a shaded underside. | |
+| `cart(origin, size)` | A box on wheels at the offsets in `wheels`. | |
+| `pendulum(pivot, length, swing)` | A bob on a string, its rest position and the angle between them. | `pivot`, `bob`, `rest` |
+| `rocket(base)` | An upright rocket with a nozzle. | `nose`, `nozzle`, `side` |
+| `pellet(center)` | A hexagonal lump of mass. | |
+
+Anchors belong to the group that `name` sets, such as `"pendulum.bob"`.
+[`lib.typ`](lib.typ) documents each argument. The
+[gallery](https://github.com/risinghq/typst/blob/master/docs/gallery.md) shows
+whole figures.

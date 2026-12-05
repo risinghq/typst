@@ -1,0 +1,152 @@
+// Every function draws inside `cetz.canvas`. Points that a shape computes from
+// are `(x, y)` number pairs; `vector` also takes any CeTZ coordinate.
+
+#import "@preview/cetz:0.5.3"
+
+#let _add((x, y), (dx, dy)) = (x + dx, y + dy)
+
+/// An arrow from `from` to `to`. `label` sits at the fraction `at` of the way,
+/// and `anchor` names the side of the label that faces that point.
+#let vector(from, to, label: none, at: 100%, anchor: "west", padding: 0.1) = {
+  import cetz.draw: content, line
+  line(from, to, mark: (end: "stealth", fill: black, scale: 0.8))
+  if label != none {
+    content((from, at, to), label, anchor: anchor, padding: padding)
+  }
+}
+
+/// A wide filled arrow, as textbooks draw the acceleration of a frame.
+#let block-arrow(from, to, width: 0.2, head: 0.4, fill: luma(175)) = {
+  import cetz.draw: line
+  let (dx, dy) = (to.at(0) - from.at(0), to.at(1) - from.at(1))
+  let length = calc.sqrt(dx * dx + dy * dy)
+  let point(along, across) = _add(from, (
+    (along * dx - across * dy) / length,
+    (along * dy + across * dx) / length,
+  ))
+  let neck = length - head
+  line(
+    point(0, width / 2),
+    point(neck, width / 2),
+    point(neck, width),
+    point(length, 0),
+    point(neck, -width),
+    point(neck, -width / 2),
+    point(0, -width / 2),
+    close: true,
+    fill: fill,
+  )
+}
+
+#let _hatch = tiling(size: (3pt, 3pt), {
+  place(line(start: (0pt, 3pt), end: (3pt, 0pt), stroke: 0.4pt + luma(110)))
+})
+
+/// A floor from `from` rightward over `length`, shaded underneath.
+#let ground(from, length, depth: 0.28) = {
+  import cetz.draw: line, rect
+  let end = _add(from, (length, 0))
+  rect(from, _add(end, (0, -depth)), stroke: none, fill: _hatch)
+  line(from, end)
+}
+
+/// A box on wheels. `origin` is its lower left corner. `wheels` gives each
+/// axle's distance from the left edge; the axles hang `drop` below the box, so
+/// the wheels touch the floor at `origin.y - drop - radius`.
+#let cart(origin, size, wheels: (), radius: 0.7, drop: 0.3) = {
+  import cetz.draw: circle, rect
+  let axles = wheels.map(x => _add(origin, (x, -drop)))
+  for axle in axles {
+    circle(axle, radius: radius, fill: white)
+  }
+  rect(origin, _add(origin, size), fill: white)
+  for axle in axles {
+    circle(axle, radius: 0.08, fill: rgb("#cfe3e8"))
+  }
+}
+
+/// A bob on a string. `swing` is measured from the downward vertical, positive
+/// toward +x. The group `name` has the anchors `pivot`, `bob` and `rest`, where
+/// `rest` is the bob's position at `swing: 0deg`.
+#let pendulum(
+  pivot,
+  length,
+  swing,
+  radius: 0.08,
+  label: none,
+  reference: true,
+  name: "pendulum",
+) = {
+  import cetz.draw: anchor, circle, group, line
+  let bob = _add(pivot, (length * calc.sin(swing), -length * calc.cos(swing)))
+  let rest = _add(pivot, (0, -length))
+  group(name: name, {
+    anchor("pivot", pivot)
+    anchor("bob", bob)
+    anchor("rest", rest)
+    if reference {
+      // Short enough that the ghost bob still reads as a circle.
+      let dashed = (dash: (1.4pt, 1pt), thickness: 0.6pt)
+      line(pivot, _add(rest, (0, radius)), stroke: dashed)
+      circle(rest, radius: radius, stroke: dashed)
+    }
+    line(pivot, bob)
+    circle(bob, radius: radius, fill: luma(130))
+    if label != none {
+      // `angle` sweeps counterclockwise from its first arm to its second.
+      let (first, second) = if swing < 0deg { (bob, rest) } else { (rest, bob) }
+      cetz.angle.angle(
+        pivot,
+        first,
+        second,
+        radius: length * 0.55,
+        label: label,
+        label-radius: 68%,
+      )
+    }
+  })
+}
+
+/// An upright rocket. `base` is the bottom center of the hull; the nozzle hangs
+/// below it. The group `name` has the anchors `nose`, `nozzle` and `side`.
+#let rocket(
+  base,
+  width: 0.65,
+  height: 2.1,
+  nose: 0.33,
+  nozzle: 0.5,
+  fill: luma(230),
+  name: "rocket",
+) = {
+  import cetz.draw: anchor, group, line
+  let at(x, y) = _add(base, (x, y))
+  let half = width / 2
+  group(name: name, {
+    anchor("nose", at(0, height))
+    anchor("nozzle", at(0, -nozzle))
+    anchor("side", at(half, height / 2))
+    line(
+      at(-half, 0),
+      at(half, 0),
+      at(half, height - nose),
+      at(0, height),
+      at(-half, height - nose),
+      close: true,
+      fill: fill,
+    )
+    line(
+      at(-width * 0.2, 0),
+      at(width * 0.2, 0),
+      at(width * 0.38, -nozzle),
+      at(-width * 0.38, -nozzle),
+      close: true,
+      fill: fill,
+    )
+  })
+}
+
+/// A small hexagonal lump of mass, such as expelled propellant.
+#let pellet(center, radius: 0.18, fill: luma(190)) = {
+  import cetz.draw: polygon
+  polygon(center, 6, radius: radius, angle: 90deg, fill: fill)
+}
