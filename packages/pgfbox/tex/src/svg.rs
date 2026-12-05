@@ -166,13 +166,37 @@ fn map_font(name: &str) -> (&str, bool, bool, Encoding, bool) {
         "cmitt" | "cmsltt" => {
             ("New Computer Modern Mono", false, true, Encoding::Ot1, true)
         }
-        "cmmi" => ("New Computer Modern Math", false, true, Encoding::Oml, true),
-        "cmmib" => ("New Computer Modern Math", true, true, Encoding::Oml, true),
+        // the math font has no italic face; `math_italic` picks the slanted letters.
+        "cmmi" => ("New Computer Modern Math", false, false, Encoding::Oml, true),
+        "cmmib" => ("New Computer Modern Math", true, false, Encoding::Oml, true),
         "cmsy" => ("New Computer Modern Math", false, false, Encoding::Oms, true),
         "cmbsy" => ("New Computer Modern Math", true, false, Encoding::Oms, true),
         "cmex" => ("New Computer Modern Math", false, false, Encoding::Omx, true),
         _ => (name, false, false, Encoding::Ascii, false),
     }
+}
+
+/// the Mathematical Alphanumeric Symbols letter for a cmmi (or bold cmmib) glyph.
+fn math_italic(glyph: &str, bold: bool) -> String {
+    let c = glyph.chars().next().map_or(0, u32::from);
+    let at = |italic: u32, bold_italic: u32, offset: u32| {
+        if bold { bold_italic + offset } else { italic + offset }
+    };
+    let code = match c {
+        // Unicode keeps italic h in Letterlike Symbols.
+        0x68 if !bold => 0x210e,
+        0x41..=0x5a => at(0x1d434, 0x1d468, c - 0x41),
+        0x61..=0x7a => at(0x1d44e, 0x1d482, c - 0x61),
+        0x3b1..=0x3c9 => at(0x1d6fc, 0x1d736, c - 0x3b1),
+        0x2202 => at(0x1d715, 0x1d74f, 0),
+        0x3f5 => at(0x1d716, 0x1d750, 0),
+        0x3d1 => at(0x1d717, 0x1d751, 0),
+        0x3d5 => at(0x1d719, 0x1d753, 0),
+        0x3f1 => at(0x1d71a, 0x1d754, 0),
+        0x3d6 => at(0x1d71b, 0x1d755, 0),
+        _ => return glyph.to_owned(),
+    };
+    char::from_u32(code).map_or_else(|| glyph.to_owned(), String::from)
 }
 
 fn decode_glyph(enc: Encoding, c: u32) -> String {
@@ -596,6 +620,10 @@ pub fn render(
                     warnings.push(name.clone());
                 }
                 let glyph = decode_glyph(enc, c);
+                let glyph = match enc {
+                    Encoding::Oml => math_italic(&glyph, bold),
+                    _ => glyph,
+                };
                 let color = pg.colors.last().unwrap().clone();
                 let x = pg.pen.h * k;
                 let y = pg.pen.v * k;

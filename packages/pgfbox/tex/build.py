@@ -20,7 +20,14 @@ PACKAGES = [
     (2012, "mhchem", "82c6e4b1649c86f90b1cac06db4c28a338f7f86083b1f663b1f870598b469f5c"),
     (2014, "oberdiek", "60a36a8f6aaa7dbfc400421094bdc8d9ef3eb8c453446afaf034b75baf8d0989"),
     (2020, "tools", "10f7d2166a9dfeff617ba813cfaa1313ade907d7454e692a7c011b6e34abed6d"),
+    # circuitikz loads xstring.
+    (2020, "xstring", "8ca9c6befd36e9d9fc8404250e419b86a0af2901616e26afed72a7d5031a6e04"),
+    # TeX layout and glyph placement both read the Computer Modern metrics.
+    (2020, "cm", "b6ab07931636348df2059df8f3a60f6ad978ed3614e7a3ada190cb8ba4d13302"),
+    (2020, "amsfonts", "fec4b4df7f3c49e74b5592e19b41949fa6413e5fa91e46fe255de083e6601666"),
 ]
+FILES = ("twoopt.sty", "calc.sty", "mhchem.sty", "xstring.sty", "xstring.tex")
+METRICS = ("fonts/tfm/public/cm/", "fonts/tfm/public/amsfonts/cmextra/")
 
 
 def download(url, digest):
@@ -93,7 +100,9 @@ def build(wd):
         with tarfile.open(download(url, checksum)) as package:
             for member in package:
                 file = Path(member.name)
-                if member.isfile() and file.name in ("twoopt.sty", "calc.sty", "mhchem.sty") and member.name.startswith("tex/latex/"):
+                wanted = (file.name in FILES and member.name.startswith("tex/")
+                          or file.suffix == ".tfm" and member.name.startswith(METRICS))
+                if member.isfile() and wanted:
                     inputs[file.name] = package.extractfile(member).read()
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as package:
