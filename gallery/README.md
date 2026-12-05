@@ -280,6 +280,12 @@ original.
 <tr>
 <td align="center" valign="bottom"><a href="relativity/07-precessing-orbit/figure.typ"><img src="relativity/07-precessing-orbit/figure.png" width="260" alt="A bound orbit around a Schwarzschild black hole"><br>A bound orbit around a Schwarzschild black hole</a></td>
 <td align="center" valign="bottom"><a href="relativity/08-light-bending/figure.typ"><img src="relativity/08-light-bending/figure.png" width="260" alt="Light rays passing a Schwarzschild black hole"><br>Light rays passing a Schwarzschild black hole</a></td>
+<td align="center" valign="bottom"><a href="relativity/09-two-charts/figure.typ"><img src="relativity/09-two-charts/figure.png" width="260" alt="The same events in two coordinate systems"><br>The same events in two coordinate systems</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="relativity/10-sphere-charts/figure.typ"><img src="relativity/10-sphere-charts/figure.png" width="260" alt="Covering a sphere with two coordinate patches"><br>Covering a sphere with two coordinate patches</a></td>
+<td align="center" valign="bottom"><a href="relativity/11-torsion-balance/figure.typ"><img src="relativity/11-torsion-balance/figure.png" width="260" alt="A torsion balance that compares how gold and aluminium fall toward the Sun"><br>A torsion balance that compares how gold and aluminium fall toward the Sun</a></td>
+<td align="center" valign="bottom"><a href="relativity/12-free-fall-frame/figure.typ"><img src="relativity/12-free-fall-frame/figure.png" width="260" alt="A ball fired through aligned holes tests whether a frame is inertial"><br>A ball fired through aligned holes tests whether a frame is inertial</a></td>
 </tr>
 </table>
 

@@ -40,8 +40,8 @@ figure.typ:1: stroke-through-text 'mass' at (71.1, 67.7) pt
 - [`siunit`](packages/siunit) prints numbers and units from siunitx commands'
   input. Its README has its own install command.
 - A [gallery](gallery/README.md) shows textbook figures redrawn in Typst,
-  general relativity figures drawn from their equations, and LaTeX originals
-  next to Typst versions.
+  original general relativity figures, and LaTeX originals next to Typst
+  versions.
 
 ## Links
 
