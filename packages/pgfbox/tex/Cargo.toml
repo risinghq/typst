@@ -14,7 +14,7 @@ dvi = "0.2.2"
 pgfbox-image = { path = "../image" }
 roxmltree = "0.20"
 serde = { version = "1", features = ["derive"] }
-base64 = "0.22"
+base64 = "0.23"
 flate2 = "1"
 tar = { version = "0.4", default-features = false }
 typwire.workspace = true
