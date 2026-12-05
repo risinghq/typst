@@ -10,6 +10,7 @@ import pypdfium2 as pdfium
 
 from figlint.page import read_pages
 from figlint.rules import Finding, check_page
+from figlint.source import SourceFinding, check_source
 
 FINDINGS, FAILED = 1, 2
 
@@ -27,7 +28,7 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="print findings as JSON")
     args = parser.parse_args()
 
-    results: list[tuple[Path, Finding]] = []
+    results: list[tuple[Path, Finding | SourceFinding]] = []
     for file in args.files:
         try:
             results.extend((file, finding) for finding in lint(file, args.root))
@@ -39,18 +40,24 @@ def main() -> None:
         print(json.dumps([{"file": str(f), **asdict(x)} for f, x in results], ensure_ascii=False))
     else:
         for file, x in results:
-            where = f"({x.box.left:.1f}, {x.box.top:.1f})"
-            print(f"{file}:{x.page}: {x.rule} {x.text!r} at {where} pt")
+            print(f"{file}:{_describe(x)}")
     sys.exit(FINDINGS if results else 0)
 
 
-def lint(file: Path, root: Path | None) -> list[Finding]:
+def lint(file: Path, root: Path | None) -> list[Finding | SourceFinding]:
     if file.suffix == ".pdf":
-        return _check(file)
+        return [*_check(file)]
     with tempfile.TemporaryDirectory() as directory:
         pdf = Path(directory) / "figure.pdf"
         _compile(file, pdf, root)
-        return _check(pdf)
+        return [*check_source(file.read_text()), *_check(pdf)]
+
+
+def _describe(finding: Finding | SourceFinding) -> str:
+    if isinstance(finding, SourceFinding):
+        return f" line {finding.line}: {finding.rule} {finding.text!r}"
+    where = f"({finding.box.left:.1f}, {finding.box.top:.1f})"
+    return f"{finding.page}: {finding.rule} {finding.text!r} at {where} pt"
 
 
 def _compile(source: Path, pdf: Path, root: Path | None) -> None:

@@ -107,6 +107,25 @@ def test_a_figure_that_does_not_compile_fails_with_the_compiler_message(tmp_path
     assert "unknown variable: nope" in result.stderr
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "#let mu = (1, 2)\n$mu$\n",
+        "#let (x, theta) = (1, 46deg)\n$r_theta$\n",
+        "#let label(psi) = $psi$\n#label(2)\n",
+        "#for eta in (1, 2) [$eta$]\n",
+    ],
+)
+def test_reports_a_greek_letter_that_a_binding_replaces(tmp_path: Path, source: str):
+    assert "shadowed-symbol" in {rule for rule, _ in rules(tmp_path, source)}
+
+
+def test_accepts_a_greek_name_used_only_as_code(tmp_path: Path):
+    source = '#let theta = 40deg\n// $theta$\n#place(dx: 1cm, dy: 1cm, rotate(theta)[$#theta$ $"theta"$])\n'
+
+    assert "shadowed-symbol" not in {rule for rule, _ in rules(tmp_path, source)}
+
+
 def test_a_missing_pdf_fails(tmp_path: Path):
     result = subprocess.run(
         ["figlint", str(tmp_path / "absent.pdf")], capture_output=True, text=True

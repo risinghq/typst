@@ -31,7 +31,8 @@ One call of `qty("9.8", "m/s^2")`:
 One run of `figlint figure.typ`:
 
 1. [`cli.py`](../tools/figlint/src/figlint/cli.py) compiles the source to a PDF
-   in a temporary directory.
+   in a temporary directory. [`source.py`](../tools/figlint/src/figlint/source.py)
+   judges the source text.
 2. [`page.py`](../tools/figlint/src/figlint/page.py) reads each page with pdfium
    into a `Page`: glyphs and painted paths, each with its box and paint order, in
    points from the top left.

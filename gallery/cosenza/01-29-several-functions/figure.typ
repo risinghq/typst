@@ -10,14 +10,14 @@
   // Space is `(x, y2, y1)`, so `y1` points up.
   let view = oblique(depth: 1)
   let (x1, x2) = (1, 2.8)
-  // The path from point 1 to point 2, with `s` from 0 to 1. `alpha` is the
+  // The path from point 1 to point 2, with `s` from 0 to 1. `size` is the
   // size of the variation, which vanishes at both ends.
-  let path(s, alpha) = {
+  let path(s, size) = {
     let bump = calc.sin(180deg * s)
     (
       x1 + (x2 - x1) * s,
-      1.7 + 3.4 * s + 0.2 * calc.sin(360deg * s) + 0.9 * alpha * bump,
-      2.7 + 0.8 * s + 0.4 * calc.sin(360deg * s) + 1.1 * alpha * bump,
+      1.7 + 3.4 * s + 0.2 * calc.sin(360deg * s) + 0.9 * size * bump,
+      2.7 + 0.8 * s + 0.4 * calc.sin(360deg * s) + 1.1 * size * bump,
     )
   }
   let in-space(p) = p
@@ -26,7 +26,7 @@
 
   axes(view, (3.9, 6.4, 4.8), labels: ($x$, $y_2$, $y_1$))
   for (project, true-stroke) in ((in-space, 1.5pt), (on-floor, 0.7pt), (on-wall, 0.7pt)) {
-    let curve(alpha) = trace(s => view(project(path(s, alpha))), 0, 1)
+    let curve(size) = trace(s => view(project(path(s, size))), 0, 1)
     line(..curve(0), stroke: true-stroke)
     line(..curve(0.9), stroke: dotted)
   }

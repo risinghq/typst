@@ -36,6 +36,13 @@ A `.pdf` file is read as it is. Any other file is compiled with
 | `hidden-text` | A mostly opaque fill painted after a glyph covers at least a quarter of its ink. |
 | `text-overlap` | Glyphs of two separately drawn runs of text paint the same pixels. |
 | `clipped-text` | A glyph reaches past the page edge. |
+| `shadowed-symbol` | A binding replaces a Greek letter that math uses. |
+
+`shadowed-symbol` reads the source of a `.typ` file. It reports a Greek letter
+name used in math when a `let`, a parameter or a loop in the same file binds that
+name, because the math then shows the bound value. It ignores scope and imports.
+Its lines read `figure.typ: line 9: shadowed-symbol 'mu'`, and its JSON objects
+hold `rule`, `line` and `text`.
 
 `stroke-through-text` tests the glyph's box, not its outline. A stroke through
 an empty corner of a box is reported too.
