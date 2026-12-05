@@ -164,11 +164,67 @@ original.
 <td align="center" valign="bottom"><a href="cosenza/04-13-vertical-oscillators/figure.typ"><img src="cosenza/04-13-vertical-oscillators/figure.png" width="260" alt="4.13 Two vertically coupled harmonic oscillators"><br>4.13 Two vertically coupled harmonic oscillators</a></td>
 </tr>
 <tr>
-<td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
-<td align="center" valign="bottom"><a href="cosenza/a-01-galilean-frames/figure.typ"><img src="cosenza/a-01-galilean-frames/figure.png" width="260" alt="A.1 Galilean transformation between inertial frames"><br>A.1 Galilean transformation between inertial frames</a></td>
-<td align="center" valign="bottom"><a href="cosenza/a-02-light-pulse/figure.typ"><img src="cosenza/a-02-light-pulse/figure.png" width="260" alt="A.2 Light pulse emitted when the origins coincide"><br>A.2 Light pulse emitted when the origins coincide</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-01-body-frames/figure.typ"><img src="cosenza/05-01-body-frames/figure.png" width="260" alt="5.1 Coordinate systems for a rigid body"><br>5.1 Coordinate systems for a rigid body</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-02-infinitesimal-rotation/figure.typ"><img src="cosenza/05-02-infinitesimal-rotation/figure.png" width="260" alt="5.2 Infinitesimal rotation of a point of a rigid body"><br>5.2 Infinitesimal rotation of a point of a rigid body</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-03-angular-velocity-through-cm/figure.typ"><img src="cosenza/05-03-angular-velocity-through-cm/figure.png" width="260" alt="5.3 Angular velocity about an axis through the centre of mass"><br>5.3 Angular velocity about an axis through the centre of mass</a></td>
 </tr>
 <tr>
+<td align="center" valign="bottom"><a href="cosenza/05-04-spinning-top-angles/figure.typ"><img src="cosenza/05-04-spinning-top-angles/figure.png" width="260" alt="5.4 Precession, nutation and spin of a spinning top"><br>5.4 Precession, nutation and spin of a spinning top</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-05-euler-rotations/figure.typ"><img src="cosenza/05-05-euler-rotations/figure.png" width="260" alt="5.5 Euler angles φ, θ and ψ"><br>5.5 Euler angles φ, θ and ψ</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-06-euler-rates/figure.typ"><img src="cosenza/05-06-euler-rates/figure.png" width="260" alt="5.6 Euler angles and their angular velocities"><br>5.6 Euler angles and their angular velocities</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-07-euler-angles"><img src="cosenza/05-07-euler-angles/figure.png" width="260" alt="5.7 Euler angles"><br>5.7 Euler angles</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-08-precession-components/figure.typ"><img src="cosenza/05-08-precession-components/figure.png" width="260" alt="5.8 Components of the precession velocity on the body axes"><br>5.8 Components of the precession velocity on the body axes</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-09-parallel-frames/figure.typ"><img src="cosenza/05-09-parallel-frames/figure.png" width="260" alt="5.9 Different frames fixed in a rigid body"><br>5.9 Different frames fixed in a rigid body</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-10-planar-body/figure.typ"><img src="cosenza/05-10-planar-body/figure.png" width="260" alt="5.10 A flat body in the (x1, x2) plane"><br>5.10 A flat body in the (x1, x2) plane</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-11-ring/figure.typ"><img src="cosenza/05-11-ring/figure.png" width="260" alt="5.11 A ring"><br>5.11 A ring</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-12-cylinder/figure.typ"><img src="cosenza/05-12-cylinder/figure.png" width="260" alt="5.12 A cylinder"><br>5.12 A cylinder</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-13-rod/figure.typ"><img src="cosenza/05-13-rod/figure.png" width="260" alt="5.13 A rod of length L"><br>5.13 A rod of length L</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-14-rod-end-axis/figure.typ"><img src="cosenza/05-14-rod-end-axis/figure.png" width="260" alt="5.14 Parallel axes through the centre and the end of a rod"><br>5.14 Parallel axes through the centre and the end of a rod</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-15-sphere/figure.typ"><img src="cosenza/05-15-sphere/figure.png" width="260" alt="5.15 A spherical rigid body"><br>5.15 A spherical rigid body</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-16-rotating-ellipsoid/figure.typ"><img src="cosenza/05-16-rotating-ellipsoid/figure.png" width="260" alt="5.16 An ellipsoid turning about two perpendicular axes"><br>5.16 An ellipsoid turning about two perpendicular axes</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-17-angular-velocity-plane/figure.typ"><img src="cosenza/05-17-angular-velocity-plane/figure.png" width="260" alt="5.17 The angular velocity ν in the (x1, x2) plane"><br>5.17 The angular velocity ν in the (x1, x2) plane</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-18-rolling-cylinder/figure.typ"><img src="cosenza/05-18-rolling-cylinder/figure.png" width="260" alt="5.18 A cylinder rolling inside a cylinder, and its rolling condition"><br>5.18 A cylinder rolling inside a cylinder, and its rolling condition</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-19-angular-momentum-frame/figure.typ"><img src="cosenza/05-19-angular-momentum-frame/figure.png" width="260" alt="5.19 The frame in which the angular momentum of a rigid body is defined"><br>5.19 The frame in which the angular momentum of a rigid body is defined</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-20-momentum-and-angular-velocity/figure.typ"><img src="cosenza/05-20-momentum-and-angular-velocity/figure.png" width="260" alt="5.20 Angular momentum and angular velocity of a rigid body"><br>5.20 Angular momentum and angular velocity of a rigid body</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-21-free-top/figure.typ"><img src="cosenza/05-21-free-top/figure.png" width="260" alt="5.21 Rotation of a free top"><br>5.21 Rotation of a free top</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-22-lagrange-top/figure.typ"><img src="cosenza/05-22-lagrange-top/figure.png" width="260" alt="5.22 A top whose lowest point is fixed"><br>5.22 A top whose lowest point is fixed</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-23-torque-and-momentum/figure.typ"><img src="cosenza/05-23-torque-and-momentum/figure.png" width="260" alt="5.23 The torque points along the change of angular momentum"><br>5.23 The torque points along the change of angular momentum</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-24-top-effective-potential/figure.typ"><img src="cosenza/05-24-top-effective-potential/figure.png" width="260" alt="5.24 Effective potential for the nutation of a top"><br>5.24 Effective potential for the nutation of a top</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-25-nutation-and-precession/figure.typ"><img src="cosenza/05-25-nutation-and-precession/figure.png" width="260" alt="5.25 Nutation and precession of a top: three kinds of path"><br>5.25 Nutation and precession of a top: three kinds of path</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-26-nutation-rate/figure.typ"><img src="cosenza/05-26-nutation-rate/figure.png" width="260" alt="5.26 Nutation rate of a symmetric top against time"><br>5.26 Nutation rate of a symmetric top against time</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-27-kovalevskaya-top/figure.typ"><img src="cosenza/05-27-kovalevskaya-top/figure.png" width="260" alt="5.27 The Kovalevskaya top: the centre of mass and its height"><br>5.27 The Kovalevskaya top: the centre of mass and its height</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-28-kovalevskaya-path/figure.typ"><img src="cosenza/05-28-kovalevskaya-path/figure.png" width="260" alt="5.28 Path of the axis of the Kovalevskaya top"><br>5.28 Path of the axis of the Kovalevskaya top</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-29-chaotic-top/figure.typ"><img src="cosenza/05-29-chaotic-top/figure.png" width="260" alt="5.29 Chaotic motion of an asymmetric top"><br>5.29 Chaotic motion of an asymmetric top</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-30-polhodes/figure.typ"><img src="cosenza/05-30-polhodes/figure.png" width="260" alt="5.30 Motion of the angular momentum of a free asymmetric body, seen from it"><br>5.30 Motion of the angular momentum of a free asymmetric body, seen from it</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-31-free-top-motion/figure.typ"><img src="cosenza/05-31-free-top-motion/figure.png" width="260" alt="5.31 Free motion of a top"><br>5.31 Free motion of a top</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-32-body-and-space-cones/figure.typ"><img src="cosenza/05-32-body-and-space-cones/figure.png" width="260" alt="5.32 Rotation of the angular velocity in the fixed and in the body frame"><br>5.32 Rotation of the angular velocity in the fixed and in the body frame</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-33-gyrocompass/figure.typ"><img src="cosenza/05-33-gyrocompass/figure.png" width="260" alt="5.33 Gyrocompass"><br>5.33 Gyrocompass</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/05-34-gyrocompass-frames/figure.typ"><img src="cosenza/05-34-gyrocompass-frames/figure.png" width="260" alt="5.34 Frames of the gyrocompass: on the Earth and seen along x2"><br>5.34 Frames of the gyrocompass: on the Earth and seen along x2</a></td>
+<td align="center" valign="bottom"><a href="cosenza/05-36-coriolis-deflection/figure.typ"><img src="cosenza/05-36-coriolis-deflection/figure.png" width="260" alt="5.36 Deflection of a projectile on the Earth by the Coriolis effect"><br>5.36 Deflection of a projectile on the Earth by the Coriolis effect</a></td>
+<td align="center" valign="bottom"><a href="cosenza/a-01-galilean-frames/figure.typ"><img src="cosenza/a-01-galilean-frames/figure.png" width="260" alt="A.1 Galilean transformation between inertial frames"><br>A.1 Galilean transformation between inertial frames</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/a-02-light-pulse/figure.typ"><img src="cosenza/a-02-light-pulse/figure.png" width="260" alt="A.2 Light pulse emitted when the origins coincide"><br>A.2 Light pulse emitted when the origins coincide</a></td>
 <td align="center" valign="bottom"><a href="cosenza/a-03-length-contraction/figure.typ"><img src="cosenza/a-03-length-contraction/figure.png" width="260" alt="A.3 Length contraction"><br>A.3 Length contraction</a></td>
 <td align="center" valign="bottom"><a href="cosenza/a-04-proper-time/figure.typ"><img src="cosenza/a-04-proper-time/figure.png" width="260" alt="A.4 Proper time between two events at one place"><br>A.4 Proper time between two events at one place</a></td>
 </tr>

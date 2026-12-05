@@ -1,4 +1,4 @@
-// Plots of an effective potential: r to the right and energy upward.
+// Plots of an effective potential: a coordinate to the right and energy upward.
 #import "@preview/cetz:0.5.3"
 #import "../../packages/mechanics/lib.typ": dashed, vector
 
@@ -12,13 +12,14 @@
   (low + high) / 2
 }
 
-/// The energy axis from `bottom` to `top` and the r axis out to `right`.
-#let potential-axes(right, bottom, top, label: $V_"ef"$) = {
+/// The energy axis from `bottom` to `top` and the axis of `coordinate` out to
+/// `right`.
+#let potential-axes(right, bottom, top, label: $V_"ef"$, coordinate: $r$) = {
   import cetz.draw: content
   vector((0, bottom), (0, top))
   content((0, top - 0.35), label, anchor: "east", padding: 0.12)
   vector((0, 0), (right, 0))
-  content((right, 0), $r$, anchor: "north", padding: 0.15)
+  content((right, 0), coordinate, anchor: "north", padding: 0.15)
 }
 
 /// A dashed drop from the point at `r` and `energy` to the r axis, with the

@@ -1,46 +1,21 @@
 // 5.7 Euler angles
 #import "@preview/cetz:0.5.3"
+#import "../../lib/euler.typ": *
 
 #set page(width: auto, height: auto, margin: 4mm)
 
-#let (azimuth, elevation) = (15deg, 20deg)
 #let (phi-angle, theta-angle, psi-angle) = (55deg, 50deg, 50deg)
 #let radius = 3
-
-// Orthographic view of a point in space onto the page.
-#let view((x, y, z)) = (
-  -calc.sin(azimuth) * x + calc.cos(azimuth) * y,
-  -calc.sin(elevation) * (calc.cos(azimuth) * x + calc.sin(azimuth) * y) + calc.cos(elevation) * z,
-)
-#let scaled(k, v) = v.map(c => k * c)
-// The point at `angle` on the circle spanned by the unit vectors `u` and `v`.
-#let turn(u, v, angle) = u.zip(v).map(((a, b)) => a * calc.cos(angle) + b * calc.sin(angle))
-
-#let (x, y, z) = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-#let node = turn(x, y, phi-angle)
-#let x3 = (
-  calc.sin(phi-angle) * calc.sin(theta-angle),
-  -calc.cos(phi-angle) * calc.sin(theta-angle),
-  calc.cos(theta-angle),
-)
-// In the tilted plane, a quarter turn from the line of nodes.
-#let across = (
-  -calc.sin(phi-angle) * calc.cos(theta-angle),
-  calc.cos(phi-angle) * calc.cos(theta-angle),
-  calc.sin(theta-angle),
-)
-#let x1 = turn(node, across, psi-angle)
-#let x2 = turn(node, across, psi-angle + 90deg)
+#let view = viewer()
+#let (node, across, x1, x2, x3) = body-frame(phi-angle, theta-angle, psi-angle)
 
 #let (fixed, body, nodal) = (rgb("#1f6fb2"), rgb("#b3362b"), rgb("#1d7a46"))
 
 #cetz.canvas({
   import cetz.draw: *
 
-  let points(u, v, from, to, r) = range(61).map(i => view(scaled(r, turn(u, v, from + (to - from) * i / 60))))
-
   let disc(u, v, from, to, colour) = {
-    let rim = points(u, v, from, to, radius)
+    let rim = arc-points(view, u, v, radius, from: from, to: to)
     line(..rim, close: true, stroke: none, fill: colour.lighten(88%).transparentize(25%))
     line(..rim, stroke: colour + 0.9pt)
   }
@@ -57,8 +32,8 @@
   }
 
   let arc-between(u, v, to, r, label) = {
-    line(..points(u, v, 0deg, to, r * radius), mark: (end: "stealth", fill: black, scale: 0.7))
-    content(view(scaled((r + 0.16) * radius, turn(u, v, 0.45 * to))), label)
+    line(..arc-points(view, u, v, r * radius, to: to), mark: (end: "stealth", fill: black, scale: 0.7))
+    content(view(scaled((r + 0.16) * radius, swing(u, v, 0.45 * to))), label)
   }
 
   // Seen from above, the half of the tilted disc under the horizontal plane is
@@ -76,7 +51,7 @@
   axis(node, 1.45, nodal, $N$, "north-west", back: 1.15)
 
   // The unit vector a quarter turn from z towards x3.
-  let tilt = x3.zip(z).map(((a, b)) => (a - b * calc.cos(theta-angle)) / calc.sin(theta-angle))
+  let tilt = scaled(1 / calc.sin(theta-angle), add(x3, scaled(-calc.cos(theta-angle), z)))
   arc-between(x, y, phi-angle, 0.34, $phi$)
   arc-between(node, across, psi-angle, 0.45, $psi$)
   arc-between(z, tilt, theta-angle, 0.42, $theta$)

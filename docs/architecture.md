@@ -58,7 +58,9 @@ repeat one drawing share it from `gallery/lib/`:
 [`molecule.typ`](../gallery/lib/molecule.typ) for the modes of a linear
 molecule, [`conic.typ`](../gallery/lib/conic.typ) for conic and precessing
 orbits, [`potential.typ`](../gallery/lib/potential.typ) for effective potential
-plots, and [`runge-lenz.typ`](../gallery/lib/runge-lenz.typ) for the
-Runge-Lenz vector.
+plots, [`runge-lenz.typ`](../gallery/lib/runge-lenz.typ) for the Runge-Lenz
+vector, [`body.typ`](../gallery/lib/body.typ) for rigid bodies and their axes,
+[`euler.typ`](../gallery/lib/euler.typ) for Euler angles in an oblique view, and
+[`top.typ`](../gallery/lib/top.typ) for the equations of a heavy top.
 [`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
 and generates [`gallery/README.md`](../gallery/README.md).
