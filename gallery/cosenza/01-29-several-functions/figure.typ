@@ -53,5 +53,5 @@
   )
   content(view(on-wall(path(0.35, 0.9))), $y_1(x, alpha)$, anchor: "south-east", padding: 0.08)
   content(view(on-floor(path(0.55, 0))), $y_2(x)$, anchor: "north-east", padding: 0.08)
-  content(view(on-floor(path(0.3, 0.9))), $y_2(x, alpha)$, anchor: "south-west", padding: 0.12)
+  content(view(on-floor(path(0.25, 0.9))), $y_2(x, alpha)$, anchor: "south", padding: 0.14)
 })
