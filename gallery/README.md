@@ -81,6 +81,66 @@ original.
 <tr>
 <td align="center" valign="bottom"><a href="cosenza/02-08-oscillator-potential/figure.typ"><img src="cosenza/02-08-oscillator-potential/figure.png" width="260" alt="2.8 Potential energy of a harmonic oscillator with total energy E"><br>2.8 Potential energy of a harmonic oscillator with total energy E</a></td>
 <td align="center" valign="bottom"><a href="cosenza/02-09-pendulum-amplitude/figure.typ"><img src="cosenza/02-09-pendulum-amplitude/figure.png" width="260" alt="2.9 Simple pendulum with amplitude theta zero"><br>2.9 Simple pendulum with amplitude theta zero</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-01-two-particles/figure.typ"><img src="cosenza/03-01-two-particles/figure.png" width="260" alt="3.1 Positions of two particles and of their center of mass"><br>3.1 Positions of two particles and of their center of mass</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-02-center-of-mass-frame/figure.typ"><img src="cosenza/03-02-center-of-mass-frame/figure.png" width="260" alt="3.2 Positions relative to the center of mass"><br>3.2 Positions relative to the center of mass</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-03-two-body-equivalence/figure.typ"><img src="cosenza/03-03-two-body-equivalence/figure.png" width="260" alt="3.3 Equivalence of the two-body problem with one particle"><br>3.3 Equivalence of the two-body problem with one particle</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-04-plane-polar-coordinates/figure.typ"><img src="cosenza/03-04-plane-polar-coordinates/figure.png" width="260" alt="3.4 Polar coordinates on the plane of motion, perpendicular to l"><br>3.4 Polar coordinates on the plane of motion, perpendicular to l</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-05-reduced-mass-motion/figure.typ"><img src="cosenza/03-05-reduced-mass-motion/figure.png" width="260" alt="3.5 Coordinates of the motion of the reduced mass"><br>3.5 Coordinates of the motion of the reduced mass</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-06-uniform-circular-motion/figure.typ"><img src="cosenza/03-06-uniform-circular-motion/figure.png" width="260" alt="3.6 Uniform circular motion"><br>3.6 Uniform circular motion</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-07-radial-angular-motion/figure.typ"><img src="cosenza/03-07-radial-angular-motion/figure.png" width="260" alt="3.7 Radial and angular motion"><br>3.7 Radial and angular motion</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-08-kepler-effective-potential/figure.typ"><img src="cosenza/03-08-kepler-effective-potential/figure.png" width="260" alt="3.8 Effective potential for V(r) = -k/r"><br>3.8 Effective potential for V(r) = -k/r</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-09-oscillator-effective-potential/figure.typ"><img src="cosenza/03-09-oscillator-effective-potential/figure.png" width="260" alt="3.9 Effective potential for a harmonic central force"><br>3.9 Effective potential for a harmonic central force</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-10-inverse-cube-potential/figure.typ"><img src="cosenza/03-10-inverse-cube-potential/figure.png" width="260" alt="3.10 Effective potential for V(r) = -k/r^3 below its maximum"><br>3.10 Effective potential for V(r) = -k/r^3 below its maximum</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-11-gravitational-flux/figure.typ"><img src="cosenza/03-11-gravitational-flux/figure.png" width="260" alt="3.11 Flux of the gravitational field and the solid angle of an area element"><br>3.11 Flux of the gravitational field and the solid angle of an area element</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-13-latus-and-perihelion/figure.typ"><img src="cosenza/03-13-latus-and-perihelion/figure.png" width="260" alt="3.13 Semi-latus rectum and perihelion of a Kepler orbit"><br>3.13 Semi-latus rectum and perihelion of a Kepler orbit</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-14-kepler-energies/figure.typ"><img src="cosenza/03-14-kepler-energies/figure.png" width="260" alt="3.14 Energy levels in the Kepler effective potential"><br>3.14 Energy levels in the Kepler effective potential</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-15-elliptic-orbit/figure.typ"><img src="cosenza/03-15-elliptic-orbit/figure.png" width="260" alt="3.15 Parameters of the elliptic orbit"><br>3.15 Parameters of the elliptic orbit</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-16-center-coordinates/figure.typ"><img src="cosenza/03-16-center-coordinates/figure.png" width="260" alt="3.16 Cartesian coordinates with the origin at the center of the ellipse"><br>3.16 Cartesian coordinates with the origin at the center of the ellipse</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-17-parabolic-orbit/figure.typ"><img src="cosenza/03-17-parabolic-orbit/figure.png" width="260" alt="3.17 Parabolic orbit with its focus and directrix"><br>3.17 Parabolic orbit with its focus and directrix</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-18-orbit-types/figure.typ"><img src="cosenza/03-18-orbit-types/figure.png" width="260" alt="3.18 The four Kepler orbits with the same perihelion"><br>3.18 The four Kepler orbits with the same perihelion</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-19-swept-area/figure.typ"><img src="cosenza/03-19-swept-area/figure.png" width="260" alt="3.19 Area swept by the position vector in the time dt"><br>3.19 Area swept by the position vector in the time dt</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-20-second-law/figure.typ"><img src="cosenza/03-20-second-law/figure.png" width="260" alt="3.20 Kepler&#x27;s second law: equal areas in equal times"><br>3.20 Kepler&#x27;s second law: equal areas in equal times</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-21-exoplanets/figure.typ"><img src="cosenza/03-21-exoplanets/figure.png" width="260" alt="3.21 Mass against orbit radius for exoplanets and the solar system"><br>3.21 Mass against orbit radius for exoplanets and the solar system</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-22-eccentric-anomaly/figure.typ"><img src="cosenza/03-22-eccentric-anomaly/figure.png" width="260" alt="3.22 Definition of the eccentric anomaly"><br>3.22 Definition of the eccentric anomaly</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-23-radial-deviation/figure.typ"><img src="cosenza/03-23-radial-deviation/figure.png" width="260" alt="3.23 Deviation from a circular orbit in an effective potential"><br>3.23 Deviation from a circular orbit in an effective potential</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-24-radial-oscillations/figure.typ"><img src="cosenza/03-24-radial-oscillations/figure.png" width="260" alt="3.24 Radial oscillations about a circular orbit"><br>3.24 Radial oscillations about a circular orbit</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-25-precession-angle/figure.typ"><img src="cosenza/03-25-precession-angle/figure.png" width="260" alt="3.25 Precession angle over one radial period"><br>3.25 Precession angle over one radial period</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-27-closed-orbit/figure.typ"><img src="cosenza/03-27-closed-orbit/figure.png" width="260" alt="3.27 Closed orbit with a precession angle of a third of a turn"><br>3.27 Closed orbit with a precession angle of a third of a turn</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-28-mercury-precession/figure.typ"><img src="cosenza/03-28-mercury-precession/figure.png" width="260" alt="3.28 Precession of the orbit of Mercury"><br>3.28 Precession of the orbit of Mercury</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-29-runge-lenz-angle/figure.typ"><img src="cosenza/03-29-runge-lenz-angle/figure.png" width="260" alt="3.29 Angle of the Laplace-Runge-Lenz vector"><br>3.29 Angle of the Laplace-Runge-Lenz vector</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-30-runge-lenz-positions/figure.typ"><img src="cosenza/03-30-runge-lenz-positions/figure.png" width="260" alt="3.30 The Laplace-Runge-Lenz vector at four points of the orbit"><br>3.30 The Laplace-Runge-Lenz vector at four points of the orbit</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-32-attractive-hyperbola/figure.typ"><img src="cosenza/03-32-attractive-hyperbola/figure.png" width="260" alt="3.32 Hyperbolic orbit for V(r) = -k/r"><br>3.32 Hyperbolic orbit for V(r) = -k/r</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-33-repulsive-hyperbola/figure.typ"><img src="cosenza/03-33-repulsive-hyperbola/figure.png" width="260" alt="3.33 Hyperbolic orbit for V(r) = k/r"><br>3.33 Hyperbolic orbit for V(r) = k/r</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-34-repulsive-scattering/figure.typ"><img src="cosenza/03-34-repulsive-scattering/figure.png" width="260" alt="3.34 Scattering in a repulsive potential V(r)"><br>3.34 Scattering in a repulsive potential V(r)</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-35-impact-parameter/figure.typ"><img src="cosenza/03-35-impact-parameter/figure.png" width="260" alt="3.35 The impact parameter"><br>3.35 The impact parameter</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-36-incident-beam/figure.typ"><img src="cosenza/03-36-incident-beam/figure.png" width="260" alt="3.36 A beam of particles incident on a target at f"><br>3.36 A beam of particles incident on a target at f</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-37-solid-angle/figure.typ"><img src="cosenza/03-37-solid-angle/figure.png" width="260" alt="3.37 Scattering into the solid angle dΩ"><br>3.37 Scattering into the solid angle dΩ</a></td>
+</tr>
+<tr>
+<td align="center" valign="bottom"><a href="cosenza/03-38-rutherford-scattering/figure.typ"><img src="cosenza/03-38-rutherford-scattering/figure.png" width="260" alt="3.38 Rutherford&#x27;s experiment"><br>3.38 Rutherford&#x27;s experiment</a></td>
+<td align="center" valign="bottom"><a href="cosenza/03-39-rutherford-cross-section/figure.typ"><img src="cosenza/03-39-rutherford-cross-section/figure.png" width="260" alt="3.39 Rutherford cross section against the scattering angle"><br>3.39 Rutherford cross section against the scattering angle</a></td>
 <td align="center" valign="bottom"><a href="cosenza/04-01-small-displacement/figure.typ"><img src="cosenza/04-01-small-displacement/figure.png" width="260" alt="4.1 Small displacement about a stable equilibrium"><br>4.1 Small displacement about a stable equilibrium</a></td>
 </tr>
 <tr>

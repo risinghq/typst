@@ -53,8 +53,11 @@ Figures that plot a trajectory integrate it with
 [`double-pendulum.typ`](../gallery/lib/double-pendulum.typ). Figures that
 repeat one drawing share it from `gallery/lib/`:
 [`frames.typ`](../gallery/lib/frames.typ) for reference frames,
-[`chain.typ`](../gallery/lib/chain.typ) for masses and springs on a line, and
+[`chain.typ`](../gallery/lib/chain.typ) for masses and springs on a line,
 [`molecule.typ`](../gallery/lib/molecule.typ) for the modes of a linear
-molecule.
+molecule, [`conic.typ`](../gallery/lib/conic.typ) for conic and precessing
+orbits, [`potential.typ`](../gallery/lib/potential.typ) for effective potential
+plots, and [`runge-lenz.typ`](../gallery/lib/runge-lenz.typ) for the
+Runge-Lenz vector.
 [`render_gallery.py`](../scripts/render_gallery.py) rebuilds the gallery images
 and generates [`gallery/README.md`](../gallery/README.md).
