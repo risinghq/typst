@@ -484,7 +484,20 @@ dependencies = [
  "ecow",
  "ena",
  "logos",
- "mitex-spec",
+ "mitex-spec 0.2.7",
+ "once_cell",
+ "rustc-hash 2.1.4",
+]
+
+[[package]]
+name = "mitex-lexer"
+version = "0.2.8"
+source = "git+https://github.com/mitex-rs/mitex?tag=0.2.8#1f39c743ab9e34784d16bcaf8b606d87b9f8d84d"
+dependencies = [
+ "ecow",
+ "ena",
+ "logos",
+ "mitex-spec 0.2.8",
  "once_cell",
  "rustc-hash 2.1.4",
 ]
@@ -495,8 +508,8 @@ version = "0.2.7"
 source = "git+https://github.com/mitex-rs/mitex?tag=0.2.7#51f7210e026ab05d037125247e92d4d023d8a80d"
 dependencies = [
  "mitex-glob",
- "mitex-lexer",
- "mitex-spec",
+ "mitex-lexer 0.2.7",
+ "mitex-spec 0.2.7",
  "rowan",
 ]
 
@@ -512,12 +525,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "mitex-spec"
+version = "0.2.8"
+source = "git+https://github.com/mitex-rs/mitex?tag=0.2.8#1f39c743ab9e34784d16bcaf8b606d87b9f8d84d"
+dependencies = [
+ "rkyv",
+ "rustc-hash 2.1.4",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "mitex-spec-gen"
 version = "0.2.7"
 source = "git+https://github.com/mitex-rs/mitex?tag=0.2.7#51f7210e026ab05d037125247e92d4d023d8a80d"
 dependencies = [
  "anyhow",
- "mitex-spec",
+ "mitex-spec 0.2.7",
  "once_cell",
  "serde",
  "serde_json",
@@ -557,7 +581,7 @@ dependencies = [
  "base64",
  "kurbo",
  "mitex",
- "mitex-lexer",
+ "mitex-lexer 0.2.8",
  "mitex-spec-gen",
  "pgfbox-image",
  "roxmltree",
